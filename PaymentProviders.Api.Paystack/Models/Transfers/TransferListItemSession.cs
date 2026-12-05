@@ -1,0 +1,12 @@
+using Newtonsoft.Json;
+
+namespace PaymentProviders.Api.Paystack.Models;
+
+public class TransferListItemSession
+{
+    [JsonProperty("provider")]
+    public object? Provider { get; set; }
+
+    [JsonProperty("id")]
+    public object? Id { get; set; }
+}

@@ -1,0 +1,58 @@
+using System.Collections.Generic;
+using Newtonsoft.Json;
+
+namespace PaymentProviders.Api.Paystack.Models;
+
+public class CustomerWhitelistBlacklistResponseData
+{
+    [JsonProperty("transactions")]
+    public List<object>? Transactions { get; set; }
+
+    [JsonProperty("subscriptions")]
+    public List<object>? Subscriptions { get; set; }
+
+    [JsonProperty("authorizations")]
+    public List<object>? Authorizations { get; set; }
+
+    [JsonProperty("first_name")]
+    public string? FirstName { get; set; }
+
+    [JsonProperty("last_name")]
+    public string? LastName { get; set; }
+
+    [JsonProperty("email")]
+    public string? Email { get; set; }
+
+    [JsonProperty("phone")]
+    public string? Phone { get; set; }
+
+    [JsonProperty("metadata")]
+    public Dictionary<string, object>? Metadata { get; set; }
+
+    [JsonProperty("domain")]
+    public string? Domain { get; set; }
+
+    [JsonProperty("customer_code")]
+    public string? CustomerCode { get; set; }
+
+    [JsonProperty("risk_action")]
+    public string? RiskAction { get; set; }
+
+    [JsonProperty("id")]
+    public long? Id { get; set; }
+
+    [JsonProperty("integration")]
+    public long? Integration { get; set; }
+
+    [JsonProperty("createdAt")]
+    public string? CreatedAt { get; set; }
+
+    [JsonProperty("updatedAt")]
+    public string? UpdatedAt { get; set; }
+
+    [JsonProperty("identified")]
+    public bool? Identified { get; set; }
+
+    [JsonProperty("identifications")]
+    public object? Identifications { get; set; }
+}

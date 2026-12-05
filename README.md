@@ -1,93 +1,236 @@
-# paystack
+# Paystack API client for .NET
 
-PaymentProviders.Api.Paystack: .NET client for the Paystack API, built on PaymentProviders.Api.Core.
+[![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Fpaystack?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/paystack/-/pipelines)
+[![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Fpaystack?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/paystack/-/pipelines)
+[![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.Paystack)](https://www.nuget.org/packages/PaymentProviders.Api.Paystack)
+[![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.Paystack)](https://www.nuget.org/packages/PaymentProviders.Api.Paystack)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/paystack/-/blob/main/LICENSE)
 
-## Getting started
+A typed client for the [Paystack API](https://paystack.com/docs/api/): transactions, charges and refunds, customers
+and saved cards, plans and subscriptions, transfers and recipients, settlements, splits and subaccounts, disputes,
+terminals, payment pages and webhooks.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://git.lytvyn.org/payments/api/paystack.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://git.lytvyn.org/payments/api/paystack/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- **One secret key.** Give it your secret key and call the API.
+- **No exceptions for API errors.** Every call returns a response that holds either the result or Paystack's error.
+- **Runs almost anywhere.** Targets `netstandard2.0` and `net10.0`.
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+```shell
+dotnet add package PaymentProviders.Api.Paystack
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Quick start
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Take your secret key from the Paystack Dashboard, then start a payment. Amounts are in the smallest unit of the
+currency, such as kobo or cents.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+```csharp
+using PaymentProviders.Api.Paystack;
+using PaymentProviders.Api.Paystack.Models;
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+var paystack = PaystackApiClient.Create(secretKey);
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+var payment = await paystack.Transactions.InitializeAsync(new TransactionInitialize
+{
+    Email = "jane.doe@example.com",
+    Amount = 500000
+});
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+if (payment.IsSuccess)
+    Console.WriteLine($"Send the buyer to {payment.Value!.Data!.AuthorizationUrl}");
+```
+
+The secret key decides between test and live mode: a test key works with test data only.
+
+## Common tasks
+
+### Check whether a payment succeeded
+
+```csharp
+var payment = await paystack.Transactions.VerifyAsync(reference);
+
+if (payment.Value?.Data?.Status == "success")
+    Console.WriteLine($"Paid {payment.Value.Data.Amount} {payment.Value.Data.Currency}");
+```
+
+### Charge a saved card again
+
+A successful payment carries an authorization. When it is reusable, keep its code and the customer's email.
+
+```csharp
+var charge = await paystack.Transactions.ChargeAuthorizationAsync(new TransactionChargeAuthorization
+{
+    AuthorizationCode = authorizationCode,
+    Email = "jane.doe@example.com",
+    Amount = 500000
+});
+```
+
+### Refund a payment
+
+```csharp
+// leave Amount out to refund the whole payment
+var refund = await paystack.Refunds.CreateAsync(new RefundCreate { Transaction = reference, Amount = 100000 });
+```
+
+### Send money to a bank account
+
+```csharp
+var recipient = await paystack.TransferRecipients.CreateAsync(new TransferRecipientCreate
+{
+    Type = TransferRecipientCreateType.Nuban,
+    Name = "Jane Doe",
+    AccountNumber = accountNumber,
+    BankCode = bankCode,
+    Currency = "NGN"
+});
+
+var transfer = await paystack.Transfers.InitiateAsync(new TransferInitiate
+{
+    Source = "balance",
+    Amount = 100000,
+    Recipient = recipient.Value!.Data!.RecipientCode,
+    Reference = reference
+});
+```
+
+### Subscribe a customer to a plan
+
+```csharp
+var subscription = await paystack.Subscriptions.CreateAsync(new SubscriptionCreate
+{
+    Customer = customerCode,
+    Plan = planCode
+});
+```
+
+### Go through a list page by page
+
+```csharp
+var options = new TransactionsListOptions { Page = 1, PerPage = 50 };
+while (true)
+{
+    var page = await paystack.Transactions.ListAsync(options);
+    if (!page.IsSuccess || page.Value!.Data?.Count is null or 0)
+        break;
+
+    foreach (var transaction in page.Value.Data)
+        Console.WriteLine($"{transaction.Reference} {transaction.Status}");
+
+    options.Page++;
+}
+```
+
+## Handling responses
+
+Calls return `PaystackResponse<T>`, or `PaystackResponse` when Paystack answers without a body.
+
+| Member | Meaning |
+|---|---|
+| `IsSuccess` | `true` when Paystack accepted the request |
+| `StatusCode` | HTTP status code of the answer |
+| `Value` | the answer, `null` when the call failed |
+| `Error` | what Paystack reported, `null` when the call succeeded |
+
+`Value` has the shape of Paystack's answers: `Status`, `Message`, `Data` and, for lists, `Meta`.
+
+`IsSuccess` says that Paystack accepted the request, not that money moved: check the status inside `Data`.
+
+```csharp
+var response = await paystack.Transactions.VerifyAsync(reference);
+
+if (!response.IsSuccess)
+    Console.WriteLine($"{response.StatusCode}: {response.Error!.Code} {response.Error.Message} {response.Error.NextStep}");
+```
+
+## Cancellation and client settings
+
+Every call takes an optional `CancellationToken`:
+
+```csharp
+using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+
+var payment = await paystack.Transactions.VerifyAsync(reference, cancellationToken: timeout.Token);
+```
+
+The request timeout is a setting. The third argument of the constructor takes your own `HttpMessageHandler`, for
+example for a proxy:
+
+```csharp
+var paystack = new PaystackApiClient(new PaystackApiSettings
+{
+    SecretKey = secretKey,
+    Timeout = TimeSpan.FromSeconds(30)
+}, innerHandler: new HttpClientHandler { Proxy = proxy });
+```
+
+## Webhooks
+
+Set your webhook URL in the Paystack Dashboard and check the signature on the **raw** request body before trusting a
+notification:
+
+```csharp
+using PaymentProviders.Api.Paystack.Models;
+using PaymentProviders.Api.Paystack.Webhooks;
+
+var verifier = new PaystackWebhookVerifier(secretKey);
+
+app.MapPost("/paystack/events", async (HttpRequest request) =>
+{
+    var body = await new StreamReader(request.Body).ReadToEndAsync();
+
+    if (!verifier.Verify(request.Headers["x-paystack-signature"], body))
+        return Results.BadRequest();
+
+    var notification = PaystackWebhookVerifier.Parse(body);
+
+    if (notification.Event == PaystackEventTypes.ChargeSuccess)
+    {
+        var payment = notification.ReadData<TransactionVerifyResponseData>();
+        // handle the payment
+    }
+
+    return Results.Ok();
+});
+```
+
+Webhook endpoints created with `WebhookEndpoints.CreateAsync` sign with a `paystack-signature` header and their own
+secret. Pass that secret to the verifier and the header to `Verify`. A notification whose timestamp is more than five
+minutes away from the current time is refused; `PaystackWebhookVerifier.Tolerance` changes that.
+
+## Logging
+
+Implement [`IApiLogger`](https://git.lytvyn.org/payments/api/core/-/blob/main/PaymentProviders.Api.Core/IApiLogger.cs)
+to see every request and response:
+
+```csharp
+using PaymentProviders.Api.Core;
+
+public class ConsoleApiLogger : IApiLogger
+{
+    public Task LogAsync(ApiLogItem item)
+    {
+        Console.WriteLine($"{item.Request?.Method} {item.Request?.Uri} -> {(int?)item.Response?.StatusCode} in {item.Duration.TotalMilliseconds:F0} ms");
+        return Task.CompletedTask;
+    }
+}
+```
+
+```csharp
+var paystack = new PaystackApiClient(new PaystackApiSettings { SecretKey = secretKey }, new ConsoleApiLogger());
+```
+
+> **Careful:** headers and bodies contain your secret key and personal data. Do not write them to logs as they are.
+
+## Running the tests
+
+The unit tests need no Paystack account:
+
+```
+dotnet test PaymentProviders.Api.Paystack.UnitTests
+```
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+[MIT](https://git.lytvyn.org/payments/api/paystack/-/blob/main/LICENSE)
