@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using PaymentProviders.Api.Paystack.Transport;
@@ -11,11 +12,17 @@ public class PaystackEvent
 	[JsonProperty("event")]
 	public string? Event { get; set; }
 
-	/// <summary>What the event is about: an object for most events, a list for some.</summary>
 	[JsonProperty("data")]
-	public dynamic? Data { get; set; }
+	private JToken? RawData { get; set; }
 
-	/// <summary>The data read as <typeparamref name="T"/>.</summary>
-	public T? ReadData<T>() where T : class =>
-		Data?.ToObject<T>(JsonSerializer.Create(PaystackTransport.JsonSettings));
+	/// <summary>What the event is about. The event type decides which property is set.</summary>
+	[JsonIgnore]
+	public PaystackEventData Data { get; private set; } = new();
+
+	[OnDeserialized]
+	private void ReadData(StreamingContext context)
+	{
+		Data = PaystackEventData.Read(Event, RawData, JsonSerializer.Create(PaystackTransport.JsonSettings));
+		RawData = null;
+	}
 }

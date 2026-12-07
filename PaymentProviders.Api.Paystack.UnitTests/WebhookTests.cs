@@ -64,7 +64,7 @@ public class WebhookTests
 		var notification = PaystackWebhookVerifier.Parse(Body);
 
 		Assert.That(notification.Event, Is.EqualTo(PaystackEventTypes.ChargeSuccess));
-		Assert.That((long?)notification.ReadData<JObject>()!["amount"], Is.EqualTo(500000));
+		Assert.That(notification.Data.Transaction!.Amount, Is.EqualTo(500000));
 	}
 
 	[Test]
