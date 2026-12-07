@@ -35,7 +35,7 @@ public class ChargeAuthorizationResponseData
     public string? Channel { get; set; }
 
     [JsonProperty("ip_address")]
-    public object? IpAddress { get; set; }
+    public dynamic? IpAddress { get; set; }
 
     [JsonProperty("log")]
     public ChargeAuthorizationResponseDataLog? Log { get; set; }
@@ -50,7 +50,7 @@ public class ChargeAuthorizationResponseData
     public ChargeAuthorizationResponseDataCustomer? Customer { get; set; }
 
     [JsonProperty("plan")]
-    public object? Plan { get; set; }
+    public dynamic? Plan { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }

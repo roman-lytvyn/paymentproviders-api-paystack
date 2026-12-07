@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class TransferRecipientBulkCreateResponseData
 {
     [JsonProperty("success")]
-    public List<object>? Success { get; set; }
+    public List<dynamic>? Success { get; set; }
 
     [JsonProperty("errors")]
     public List<TransferRecipientErrorsArray>? Errors { get; set; }

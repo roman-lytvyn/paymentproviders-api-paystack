@@ -45,7 +45,7 @@ public class TransactionVerifyResponseData
     public string? IpAddress { get; set; }
 
     [JsonProperty("metadata")]
-    public object? Metadata { get; set; }
+    public dynamic? Metadata { get; set; }
 
     [JsonProperty("log")]
     public TransactionVerifyResponseDataLog? Log { get; set; }
@@ -54,7 +54,7 @@ public class TransactionVerifyResponseData
     public long? Fees { get; set; }
 
     [JsonProperty("fees_split")]
-    public object? FeesSplit { get; set; }
+    public dynamic? FeesSplit { get; set; }
 
     [JsonProperty("authorization")]
     public TransactionVerifyResponseDataAuthorization? Authorization { get; set; }
@@ -66,10 +66,10 @@ public class TransactionVerifyResponseData
     public string? Plan { get; set; }
 
     [JsonProperty("split")]
-    public Dictionary<string, object>? Split { get; set; }
+    public Dictionary<string, dynamic>? Split { get; set; }
 
     [JsonProperty("order_id")]
-    public object? OrderId { get; set; }
+    public dynamic? OrderId { get; set; }
 
     [JsonProperty("paidAt")]
     public string? PaidAtValue { get; set; }
@@ -81,16 +81,16 @@ public class TransactionVerifyResponseData
     public long? RequestedAmount { get; set; }
 
     [JsonProperty("pos_transaction_data")]
-    public object? PosTransactionData { get; set; }
+    public dynamic? PosTransactionData { get; set; }
 
     [JsonProperty("source")]
-    public object? Source { get; set; }
+    public dynamic? Source { get; set; }
 
     [JsonProperty("fees_breakdown")]
-    public object? FeesBreakdown { get; set; }
+    public dynamic? FeesBreakdown { get; set; }
 
     [JsonProperty("connect")]
-    public object? Connect { get; set; }
+    public dynamic? Connect { get; set; }
 
     [JsonProperty("transaction_date")]
     public string? TransactionDate { get; set; }
@@ -99,5 +99,5 @@ public class TransactionVerifyResponseData
     public TransactionVerifyResponseDataPlanObject? PlanObject { get; set; }
 
     [JsonProperty("subaccount")]
-    public Dictionary<string, object>? Subaccount { get; set; }
+    public Dictionary<string, dynamic>? Subaccount { get; set; }
 }

@@ -27,11 +27,11 @@ public class PaymentRequestCreate
 
     /// <summary>Array of line items</summary>
     [JsonProperty("line_items")]
-    public List<Dictionary<string, object>>? LineItems { get; set; }
+    public List<Dictionary<string, dynamic>>? LineItems { get; set; }
 
     /// <summary>Array of taxes</summary>
     [JsonProperty("tax")]
-    public List<Dictionary<string, object>>? Tax { get; set; }
+    public List<Dictionary<string, dynamic>>? Tax { get; set; }
 
     /// <summary>Indicates whether Paystack sends an email notification to customer. Defaults to true</summary>
     [JsonProperty("send_notification")]

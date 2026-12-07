@@ -8,7 +8,7 @@ public class TransactionVerifyResponseDataAuthorization
     public string? AuthorizationCode { get; set; }
 
     [JsonProperty("bin")]
-    public object? Bin { get; set; }
+    public dynamic? Bin { get; set; }
 
     [JsonProperty("last4")]
     public string? Last4 { get; set; }
@@ -41,11 +41,11 @@ public class TransactionVerifyResponseDataAuthorization
     public string? Signature { get; set; }
 
     [JsonProperty("account_name")]
-    public object? AccountName { get; set; }
+    public dynamic? AccountName { get; set; }
 
     [JsonProperty("receiver_bank_account_number")]
-    public object? ReceiverBankAccountNumber { get; set; }
+    public dynamic? ReceiverBankAccountNumber { get; set; }
 
     [JsonProperty("receiver_bank")]
-    public object? ReceiverBank { get; set; }
+    public dynamic? ReceiverBank { get; set; }
 }

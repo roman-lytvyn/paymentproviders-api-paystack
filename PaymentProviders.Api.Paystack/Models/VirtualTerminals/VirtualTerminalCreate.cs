@@ -19,5 +19,5 @@ public class VirtualTerminalCreate
 
     /// <summary>Additional custom data as key-value pairs</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 }

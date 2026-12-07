@@ -15,5 +15,5 @@ public class OrderValidateResponseDataIntegration
     public string? Logo { get; set; }
 
     [JsonProperty("allowed_currencies")]
-    public List<object>? AllowedCurrencies { get; set; }
+    public List<dynamic>? AllowedCurrencies { get; set; }
 }

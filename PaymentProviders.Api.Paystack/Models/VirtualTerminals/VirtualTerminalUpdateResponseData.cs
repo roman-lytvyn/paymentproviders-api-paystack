@@ -21,7 +21,7 @@ public class VirtualTerminalUpdateResponseData
     public string? Domain { get; set; }
 
     [JsonProperty("paymentMethods")]
-    public List<object>? PaymentMethods { get; set; }
+    public List<dynamic>? PaymentMethods { get; set; }
 
     [JsonProperty("active")]
     public bool? Active { get; set; }
@@ -30,7 +30,7 @@ public class VirtualTerminalUpdateResponseData
     public string? CreatedAt { get; set; }
 
     [JsonProperty("connect_account_id")]
-    public object? ConnectAccountId { get; set; }
+    public dynamic? ConnectAccountId { get; set; }
 
     [JsonProperty("destinations")]
     public List<VirtualTerminalUpdateResponseDataDestinationsItem>? Destinations { get; set; }

@@ -5,7 +5,7 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class TransferListItemRecipientDetails
 {
     [JsonProperty("authorization_code")]
-    public object? AuthorizationCode { get; set; }
+    public dynamic? AuthorizationCode { get; set; }
 
     [JsonProperty("account_number")]
     public string? AccountNumber { get; set; }

@@ -21,7 +21,7 @@ public class CustomerListItem
     public string? Phone { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     [JsonProperty("domain")]
     public string? Domain { get; set; }

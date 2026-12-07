@@ -45,7 +45,7 @@ public class PageCreate
 
     /// <summary>JSON object of custom data</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     /// <summary>If you would like Paystack to redirect to a URL upon successful payment, specify the URL here.</summary>
     [JsonProperty("redirect_url")]
@@ -65,5 +65,5 @@ public class PageCreate
 
     /// <summary>If you would like to accept custom fields, specify them here.</summary>
     [JsonProperty("custom_fields")]
-    public List<Dictionary<string, object>>? CustomFields { get; set; }
+    public List<Dictionary<string, dynamic>>? CustomFields { get; set; }
 }

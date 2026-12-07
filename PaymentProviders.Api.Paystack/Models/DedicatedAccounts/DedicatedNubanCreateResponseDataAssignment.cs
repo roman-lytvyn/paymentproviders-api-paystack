@@ -23,5 +23,5 @@ public class DedicatedNubanCreateResponseDataAssignment
     public string? AssignedAt { get; set; }
 
     [JsonProperty("expired_at")]
-    public object? ExpiredAt { get; set; }
+    public dynamic? ExpiredAt { get; set; }
 }

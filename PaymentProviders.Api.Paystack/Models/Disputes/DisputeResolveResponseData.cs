@@ -14,7 +14,7 @@ public class DisputeResolveResponseData
     public string? Bin { get; set; }
 
     [JsonProperty("transaction_reference")]
-    public object? TransactionReference { get; set; }
+    public dynamic? TransactionReference { get; set; }
 
     [JsonProperty("merchant_transaction_reference")]
     public string? MerchantTransactionReference { get; set; }
@@ -35,7 +35,7 @@ public class DisputeResolveResponseData
     public string? Category { get; set; }
 
     [JsonProperty("note")]
-    public object? Note { get; set; }
+    public dynamic? Note { get; set; }
 
     [JsonProperty("attachments")]
     public string? Attachments { get; set; }
@@ -65,7 +65,7 @@ public class DisputeResolveResponseData
     public string? UpdatedAt { get; set; }
 
     [JsonProperty("dueAt")]
-    public object? DueAt { get; set; }
+    public dynamic? DueAt { get; set; }
 
     [JsonProperty("message")]
     public DisputeResolveResponseDataMessage? Message { get; set; }

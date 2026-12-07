@@ -27,7 +27,7 @@ public class OrderListItem
     public long? Transaction { get; set; }
 
     [JsonProperty("page")]
-    public object? Page { get; set; }
+    public dynamic? Page { get; set; }
 
     [JsonProperty("customer")]
     public long? Customer { get; set; }
@@ -39,7 +39,7 @@ public class OrderListItem
     public string? Status { get; set; }
 
     [JsonProperty("shipping_address")]
-    public object? ShippingAddress { get; set; }
+    public dynamic? ShippingAddress { get; set; }
 
     [JsonProperty("metadata")]
     public string? Metadata { get; set; }
@@ -57,7 +57,7 @@ public class OrderListItem
     public string? PaidAt { get; set; }
 
     [JsonProperty("shipping")]
-    public object? Shipping { get; set; }
+    public dynamic? Shipping { get; set; }
 
     [JsonProperty("shipping_fees")]
     public long? ShippingFees { get; set; }
@@ -69,13 +69,13 @@ public class OrderListItem
     public bool? IsViewed { get; set; }
 
     [JsonProperty("refunded_amount")]
-    public object? RefundedAmount { get; set; }
+    public dynamic? RefundedAmount { get; set; }
 
     [JsonProperty("discount_amount")]
-    public object? DiscountAmount { get; set; }
+    public dynamic? DiscountAmount { get; set; }
 
     [JsonProperty("discounts")]
-    public object? Discounts { get; set; }
+    public dynamic? Discounts { get; set; }
 
     [JsonProperty("items")]
     public List<OrderItemsArray>? Items { get; set; }

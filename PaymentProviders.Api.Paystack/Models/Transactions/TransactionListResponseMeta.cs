@@ -14,7 +14,7 @@ public class TransactionListResponseMeta
     public long? Skipped { get; set; }
 
     [JsonProperty("perPage")]
-    public object? PerPage { get; set; }
+    public dynamic? PerPage { get; set; }
 
     [JsonProperty("page")]
     public long? Page { get; set; }

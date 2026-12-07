@@ -17,7 +17,7 @@ public class OrderCreateResponseDataShipping
     public long? Fees { get; set; }
 
     [JsonProperty("delivery_note")]
-    public object? DeliveryNote { get; set; }
+    public dynamic? DeliveryNote { get; set; }
 
     [JsonProperty("street_line")]
     public string? StreetLine { get; set; }
@@ -35,7 +35,7 @@ public class OrderCreateResponseDataShipping
     public bool? IsShipped { get; set; }
 
     [JsonProperty("delivery_tracking_link")]
-    public object? DeliveryTrackingLink { get; set; }
+    public dynamic? DeliveryTrackingLink { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }

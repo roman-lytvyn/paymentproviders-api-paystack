@@ -33,26 +33,26 @@ public class RefundCreateResponseDataTransaction
     public RefundCreateResponseDataTransactionCustomer? Customer { get; set; }
 
     [JsonProperty("plan")]
-    public Dictionary<string, object>? Plan { get; set; }
+    public Dictionary<string, dynamic>? Plan { get; set; }
 
     [JsonProperty("subaccount")]
     public RefundCreateResponseDataTransactionSubaccount? Subaccount { get; set; }
 
     [JsonProperty("split")]
-    public Dictionary<string, object>? Split { get; set; }
+    public Dictionary<string, dynamic>? Split { get; set; }
 
     [JsonProperty("order_id")]
-    public object? OrderId { get; set; }
+    public dynamic? OrderId { get; set; }
 
     [JsonProperty("paidAt")]
     public string? PaidAtValue { get; set; }
 
     [JsonProperty("pos_transaction_data")]
-    public object? PosTransactionData { get; set; }
+    public dynamic? PosTransactionData { get; set; }
 
     [JsonProperty("source")]
-    public object? Source { get; set; }
+    public dynamic? Source { get; set; }
 
     [JsonProperty("fees_breakdown")]
-    public object? FeesBreakdown { get; set; }
+    public dynamic? FeesBreakdown { get; set; }
 }

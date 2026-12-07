@@ -35,7 +35,7 @@ public class ChargesCreateRequest
 
     /// <summary>JSON object of custom data</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     /// <summary>The bank object if charging a bank account</summary>
     [JsonProperty("bank")]

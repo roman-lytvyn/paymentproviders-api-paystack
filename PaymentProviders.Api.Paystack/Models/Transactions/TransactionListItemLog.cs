@@ -24,7 +24,7 @@ public class TransactionListItemLog
     public bool? Mobile { get; set; }
 
     [JsonProperty("input")]
-    public List<object>? Input { get; set; }
+    public List<dynamic>? Input { get; set; }
 
     [JsonProperty("history")]
     public List<TransactionListItemLogHistoryItem>? History { get; set; }

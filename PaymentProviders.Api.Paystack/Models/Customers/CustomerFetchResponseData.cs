@@ -6,13 +6,13 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class CustomerFetchResponseData
 {
     [JsonProperty("transactions")]
-    public List<object>? Transactions { get; set; }
+    public List<dynamic>? Transactions { get; set; }
 
     [JsonProperty("subscriptions")]
-    public List<object>? Subscriptions { get; set; }
+    public List<dynamic>? Subscriptions { get; set; }
 
     [JsonProperty("authorizations")]
-    public List<object>? Authorizations { get; set; }
+    public List<dynamic>? Authorizations { get; set; }
 
     [JsonProperty("first_name")]
     public string? FirstName { get; set; }
@@ -60,17 +60,17 @@ public class CustomerFetchResponseData
     public long? TotalTransactions { get; set; }
 
     [JsonProperty("total_transaction_value")]
-    public List<object>? TotalTransactionValue { get; set; }
+    public List<dynamic>? TotalTransactionValue { get; set; }
 
     [JsonProperty("dedicated_account")]
-    public object? DedicatedAccount { get; set; }
+    public dynamic? DedicatedAccount { get; set; }
 
     [JsonProperty("dedicated_accounts")]
-    public List<object>? DedicatedAccounts { get; set; }
+    public List<dynamic>? DedicatedAccounts { get; set; }
 
     [JsonProperty("identified")]
     public bool? Identified { get; set; }
 
     [JsonProperty("identifications")]
-    public object? Identifications { get; set; }
+    public dynamic? Identifications { get; set; }
 }

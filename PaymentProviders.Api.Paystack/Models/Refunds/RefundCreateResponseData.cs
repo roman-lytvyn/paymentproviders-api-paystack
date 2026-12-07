@@ -14,7 +14,7 @@ public class RefundCreateResponseData
     public long? DeductedAmount { get; set; }
 
     [JsonProperty("channel")]
-    public object? Channel { get; set; }
+    public dynamic? Channel { get; set; }
 
     [JsonProperty("merchant_note")]
     public string? MerchantNote { get; set; }

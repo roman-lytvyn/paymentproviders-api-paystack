@@ -5,5 +5,5 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class RefundCreateResponseDataTransactionSubaccount
 {
     [JsonProperty("currency")]
-    public object? Currency { get; set; }
+    public dynamic? Currency { get; set; }
 }

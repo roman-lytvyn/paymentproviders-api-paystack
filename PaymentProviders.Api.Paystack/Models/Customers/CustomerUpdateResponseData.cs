@@ -18,7 +18,7 @@ public class CustomerUpdateResponseData
     public string? Phone { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     [JsonProperty("domain")]
     public string? Domain { get; set; }
@@ -45,5 +45,5 @@ public class CustomerUpdateResponseData
     public bool? Identified { get; set; }
 
     [JsonProperty("identifications")]
-    public object? Identifications { get; set; }
+    public dynamic? Identifications { get; set; }
 }

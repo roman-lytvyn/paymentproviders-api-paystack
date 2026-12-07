@@ -21,7 +21,7 @@ public class MiscellaneousListCountriesListItem
     public string? DefaultCurrencyCode { get; set; }
 
     [JsonProperty("integration_defaults")]
-    public Dictionary<string, object>? IntegrationDefaults { get; set; }
+    public Dictionary<string, dynamic>? IntegrationDefaults { get; set; }
 
     [JsonProperty("calling_code")]
     public string? CallingCode { get; set; }

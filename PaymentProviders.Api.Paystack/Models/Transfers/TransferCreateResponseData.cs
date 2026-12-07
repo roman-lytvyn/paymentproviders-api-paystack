@@ -6,10 +6,10 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class TransferCreateResponseData
 {
     [JsonProperty("transfersessionid")]
-    public List<object>? Transfersessionid { get; set; }
+    public List<dynamic>? Transfersessionid { get; set; }
 
     [JsonProperty("transfertrials")]
-    public List<object>? Transfertrials { get; set; }
+    public List<dynamic>? Transfertrials { get; set; }
 
     [JsonProperty("domain")]
     public string? Domain { get; set; }
@@ -27,7 +27,7 @@ public class TransferCreateResponseData
     public string? Source { get; set; }
 
     [JsonProperty("source_details")]
-    public object? SourceDetails { get; set; }
+    public dynamic? SourceDetails { get; set; }
 
     [JsonProperty("reason")]
     public string? Reason { get; set; }
@@ -36,16 +36,16 @@ public class TransferCreateResponseData
     public string? Status { get; set; }
 
     [JsonProperty("failures")]
-    public object? Failures { get; set; }
+    public dynamic? Failures { get; set; }
 
     [JsonProperty("transfer_code")]
     public string? TransferCode { get; set; }
 
     [JsonProperty("titan_code")]
-    public object? TitanCode { get; set; }
+    public dynamic? TitanCode { get; set; }
 
     [JsonProperty("transferred_at")]
-    public object? TransferredAt { get; set; }
+    public dynamic? TransferredAt { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }

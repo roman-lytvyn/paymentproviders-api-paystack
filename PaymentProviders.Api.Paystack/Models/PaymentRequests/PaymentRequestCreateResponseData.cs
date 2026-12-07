@@ -33,10 +33,10 @@ public class PaymentRequestCreateResponseData
     public string? Description { get; set; }
 
     [JsonProperty("line_items")]
-    public List<object>? LineItems { get; set; }
+    public List<dynamic>? LineItems { get; set; }
 
     [JsonProperty("tax")]
-    public List<object>? Tax { get; set; }
+    public List<dynamic>? Tax { get; set; }
 
     [JsonProperty("request_code")]
     public string? RequestCode { get; set; }
@@ -48,10 +48,10 @@ public class PaymentRequestCreateResponseData
     public bool? Paid { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     [JsonProperty("notifications")]
-    public List<object>? Notifications { get; set; }
+    public List<dynamic>? Notifications { get; set; }
 
     [JsonProperty("offline_reference")]
     public string? OfflineReference { get; set; }
@@ -63,7 +63,7 @@ public class PaymentRequestCreateResponseData
     public string? CreatedAt { get; set; }
 
     [JsonProperty("discount")]
-    public object? Discount { get; set; }
+    public dynamic? Discount { get; set; }
 
     [JsonProperty("split_code")]
     public string? SplitCode { get; set; }

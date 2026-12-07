@@ -27,11 +27,11 @@ public class PaymentRequestUpdate
 
     /// <summary>Array of line items</summary>
     [JsonProperty("line_items")]
-    public List<Dictionary<string, object>>? LineItems { get; set; }
+    public List<Dictionary<string, dynamic>>? LineItems { get; set; }
 
     /// <summary>Array of taxes</summary>
     [JsonProperty("tax")]
-    public List<Dictionary<string, object>>? Tax { get; set; }
+    public List<Dictionary<string, dynamic>>? Tax { get; set; }
 
     /// <summary>Indicates whether Paystack sends an email notification to customer. Defaults to true</summary>
     [JsonProperty("send_notification")]
@@ -43,7 +43,7 @@ public class PaymentRequestUpdate
 
     /// <summary>Set to true to create a draft invoice (adds an auto incrementing invoice number if none is provided) even if there are no line_items or tax passed</summary>
     [JsonProperty("has_invoice")]
-    public List<Dictionary<string, object>>? HasInvoice { get; set; }
+    public List<Dictionary<string, dynamic>>? HasInvoice { get; set; }
 
     /// <summary>Numeric value of invoice. Invoice will start from 1 and auto increment from there. This field is to help override whatever value Paystack decides. Auto increment for subsequent invoices continue from this point.</summary>
     [JsonProperty("invoice_number")]

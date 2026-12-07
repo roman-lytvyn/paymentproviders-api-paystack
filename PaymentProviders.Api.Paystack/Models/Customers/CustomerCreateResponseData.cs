@@ -6,13 +6,13 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class CustomerCreateResponseData
 {
     [JsonProperty("transactions")]
-    public List<object>? Transactions { get; set; }
+    public List<dynamic>? Transactions { get; set; }
 
     [JsonProperty("subscriptions")]
-    public List<object>? Subscriptions { get; set; }
+    public List<dynamic>? Subscriptions { get; set; }
 
     [JsonProperty("authorizations")]
-    public List<object>? Authorizations { get; set; }
+    public List<dynamic>? Authorizations { get; set; }
 
     [JsonProperty("email")]
     public string? Email { get; set; }
@@ -54,5 +54,5 @@ public class CustomerCreateResponseData
     public bool? Identified { get; set; }
 
     [JsonProperty("identifications")]
-    public object? Identifications { get; set; }
+    public dynamic? Identifications { get; set; }
 }

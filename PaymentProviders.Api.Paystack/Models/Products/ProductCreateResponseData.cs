@@ -6,10 +6,10 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class ProductCreateResponseData
 {
     [JsonProperty("variants_options")]
-    public List<object>? VariantsOptions { get; set; }
+    public List<dynamic>? VariantsOptions { get; set; }
 
     [JsonProperty("variants")]
-    public List<object>? Variants { get; set; }
+    public List<dynamic>? Variants { get; set; }
 
     [JsonProperty("name")]
     public string? Name { get; set; }
@@ -36,7 +36,7 @@ public class ProductCreateResponseData
     public bool? Unlimited { get; set; }
 
     [JsonProperty("files")]
-    public List<object>? Files { get; set; }
+    public List<dynamic>? Files { get; set; }
 
     [JsonProperty("shipping_fields")]
     public ProductCreateResponseDataShippingFields? ShippingFields { get; set; }
@@ -63,7 +63,7 @@ public class ProductCreateResponseData
     public bool? Active { get; set; }
 
     [JsonProperty("deleted_at")]
-    public object? DeletedAt { get; set; }
+    public dynamic? DeletedAt { get; set; }
 
     [JsonProperty("in_stock")]
     public bool? InStock { get; set; }

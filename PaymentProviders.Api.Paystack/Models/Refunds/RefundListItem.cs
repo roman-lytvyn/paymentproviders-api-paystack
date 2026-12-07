@@ -11,10 +11,10 @@ public class RefundListItem
     public long? Transaction { get; set; }
 
     [JsonProperty("dispute")]
-    public object? Dispute { get; set; }
+    public dynamic? Dispute { get; set; }
 
     [JsonProperty("settlement")]
-    public object? Settlement { get; set; }
+    public dynamic? Settlement { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }
@@ -32,7 +32,7 @@ public class RefundListItem
     public string? Status { get; set; }
 
     [JsonProperty("refunded_at")]
-    public object? RefundedAt { get; set; }
+    public dynamic? RefundedAt { get; set; }
 
     [JsonProperty("refunded_by")]
     public string? RefundedBy { get; set; }
@@ -53,7 +53,7 @@ public class RefundListItem
     public string? CreatedAt { get; set; }
 
     [JsonProperty("bank_reference")]
-    public object? BankReference { get; set; }
+    public dynamic? BankReference { get; set; }
 
     [JsonProperty("transaction_reference")]
     public string? TransactionReference { get; set; }
@@ -77,7 +77,7 @@ public class RefundListItem
     public string? RefundChannel { get; set; }
 
     [JsonProperty("session_id")]
-    public object? SessionId { get; set; }
+    public dynamic? SessionId { get; set; }
 
     [JsonProperty("collect_account_number")]
     public bool? CollectAccountNumber { get; set; }

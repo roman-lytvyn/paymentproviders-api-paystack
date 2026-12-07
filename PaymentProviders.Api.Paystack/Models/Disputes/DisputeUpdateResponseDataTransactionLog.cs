@@ -24,7 +24,7 @@ public class DisputeUpdateResponseDataTransactionLog
     public bool? Mobile { get; set; }
 
     [JsonProperty("input")]
-    public List<object>? Input { get; set; }
+    public List<dynamic>? Input { get; set; }
 
     [JsonProperty("history")]
     public List<DisputeUpdateResponseDataTransactionLogHistoryItem>? History { get; set; }

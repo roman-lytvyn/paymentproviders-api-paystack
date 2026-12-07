@@ -17,7 +17,7 @@ public class BulkChargeListItem
     public string? Status { get; set; }
 
     [JsonProperty("easy_cron_id")]
-    public object? EasyCronId { get; set; }
+    public dynamic? EasyCronId { get; set; }
 
     [JsonProperty("reference")]
     public string? Reference { get; set; }

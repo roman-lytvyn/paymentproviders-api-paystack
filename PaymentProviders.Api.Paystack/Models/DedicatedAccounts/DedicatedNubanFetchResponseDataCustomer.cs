@@ -24,7 +24,7 @@ public class DedicatedNubanFetchResponseDataCustomer
     public string? Phone { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     [JsonProperty("risk_action")]
     public string? RiskAction { get; set; }

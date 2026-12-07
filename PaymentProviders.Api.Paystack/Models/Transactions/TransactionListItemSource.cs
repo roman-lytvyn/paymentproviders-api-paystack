@@ -11,7 +11,7 @@ public class TransactionListItemSource
     public string? Type { get; set; }
 
     [JsonProperty("identifier")]
-    public object? Identifier { get; set; }
+    public dynamic? Identifier { get; set; }
 
     [JsonProperty("entry_point")]
     public string? EntryPoint { get; set; }

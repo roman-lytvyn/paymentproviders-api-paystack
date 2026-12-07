@@ -28,5 +28,5 @@ public class BulkChargeInitiate
 
     /// <summary>JSON object of custom data</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 }

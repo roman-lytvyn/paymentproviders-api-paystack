@@ -9,7 +9,7 @@ public class OrderListResponseMeta
     public long? Total { get; set; }
 
     [JsonProperty("revenue")]
-    public Dictionary<string, object>? Revenue { get; set; }
+    public Dictionary<string, dynamic>? Revenue { get; set; }
 
     [JsonProperty("skipped")]
     public long? Skipped { get; set; }

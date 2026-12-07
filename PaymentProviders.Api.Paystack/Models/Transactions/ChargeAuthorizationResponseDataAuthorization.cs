@@ -41,5 +41,5 @@ public class ChargeAuthorizationResponseDataAuthorization
     public string? Signature { get; set; }
 
     [JsonProperty("account_name")]
-    public object? AccountName { get; set; }
+    public dynamic? AccountName { get; set; }
 }

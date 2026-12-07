@@ -11,7 +11,7 @@ public class StorefrontContactsArray
     public long? Id { get; set; }
 
     [JsonProperty("type_name")]
-    public object? TypeName { get; set; }
+    public dynamic? TypeName { get; set; }
 
     [JsonProperty("type")]
     public long? Type { get; set; }

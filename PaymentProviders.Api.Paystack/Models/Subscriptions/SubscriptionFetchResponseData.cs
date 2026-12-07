@@ -30,13 +30,13 @@ public class SubscriptionFetchResponseData
     public string? NextPaymentDate { get; set; }
 
     [JsonProperty("open_invoice")]
-    public object? OpenInvoice { get; set; }
+    public dynamic? OpenInvoice { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }
 
     [JsonProperty("cancelledAt")]
-    public object? CancelledAt { get; set; }
+    public dynamic? CancelledAt { get; set; }
 
     [JsonProperty("integration")]
     public long? Integration { get; set; }
@@ -51,23 +51,23 @@ public class SubscriptionFetchResponseData
     public SubscriptionFetchResponseDataCustomer? Customer { get; set; }
 
     [JsonProperty("invoices")]
-    public List<object>? Invoices { get; set; }
+    public List<dynamic>? Invoices { get; set; }
 
     [JsonProperty("invoices_history")]
-    public List<object>? InvoicesHistory { get; set; }
+    public List<dynamic>? InvoicesHistory { get; set; }
 
     [JsonProperty("invoice_limit")]
     public long? InvoiceLimit { get; set; }
 
     [JsonProperty("split_code")]
-    public object? SplitCode { get; set; }
+    public dynamic? SplitCode { get; set; }
 
     [JsonProperty("most_recent_invoice")]
-    public object? MostRecentInvoice { get; set; }
+    public dynamic? MostRecentInvoice { get; set; }
 
     [JsonProperty("payments_count")]
     public long? PaymentsCount { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 }

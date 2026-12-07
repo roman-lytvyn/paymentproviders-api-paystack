@@ -21,13 +21,13 @@ public class VirtualTerminalCreateResponseData
     public string? Code { get; set; }
 
     [JsonProperty("paymentMethods")]
-    public List<object>? PaymentMethods { get; set; }
+    public List<dynamic>? PaymentMethods { get; set; }
 
     [JsonProperty("active")]
     public bool? Active { get; set; }
 
     [JsonProperty("metadata")]
-    public object? Metadata { get; set; }
+    public dynamic? Metadata { get; set; }
 
     [JsonProperty("destinations")]
     public List<VirtualTerminalCreateResponseDataDestinationsItem>? Destinations { get; set; }

@@ -12,10 +12,10 @@ public class RefundRetryResponseData
     public decimal? Transaction { get; set; }
 
     [JsonProperty("dispute")]
-    public Dictionary<string, object>? Dispute { get; set; }
+    public Dictionary<string, dynamic>? Dispute { get; set; }
 
     [JsonProperty("settlement")]
-    public Dictionary<string, object>? Settlement { get; set; }
+    public Dictionary<string, dynamic>? Settlement { get; set; }
 
     [JsonProperty("id")]
     public decimal? Id { get; set; }
@@ -63,7 +63,7 @@ public class RefundRetryResponseData
     public string? Reason { get; set; }
 
     [JsonProperty("customer")]
-    public Dictionary<string, object>? Customer { get; set; }
+    public Dictionary<string, dynamic>? Customer { get; set; }
 
     [JsonProperty("initiated_by")]
     public string? InitiatedBy { get; set; }

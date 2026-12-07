@@ -44,26 +44,26 @@ public class OrderItemsArray
     public long? ProductId { get; set; }
 
     [JsonProperty("product_success_message")]
-    public object? ProductSuccessMessage { get; set; }
+    public dynamic? ProductSuccessMessage { get; set; }
 
     [JsonProperty("product_redirect_url")]
-    public object? ProductRedirectUrl { get; set; }
+    public dynamic? ProductRedirectUrl { get; set; }
 
     [JsonProperty("IFNULL(p1.expires_in, p2.expires_in)")]
-    public object? IFNULLP1ExpiresInP2ExpiresIn { get; set; }
+    public dynamic? IFNULLP1ExpiresInP2ExpiresIn { get; set; }
 
     [JsonProperty("product_quantity_sold")]
     public long? ProductQuantitySold { get; set; }
 
     [JsonProperty("product_notification_emails")]
-    public object? ProductNotificationEmails { get; set; }
+    public dynamic? ProductNotificationEmails { get; set; }
 
     [JsonProperty("IFNULL(p1.metadata, p2.metadata)")]
     public string? IFNULLP1MetadataP2Metadata { get; set; }
 
     [JsonProperty("storefront_redirect_url")]
-    public object? StorefrontRedirectUrl { get; set; }
+    public dynamic? StorefrontRedirectUrl { get; set; }
 
     [JsonProperty("storefront_success_message")]
-    public object? StorefrontSuccessMessage { get; set; }
+    public dynamic? StorefrontSuccessMessage { get; set; }
 }

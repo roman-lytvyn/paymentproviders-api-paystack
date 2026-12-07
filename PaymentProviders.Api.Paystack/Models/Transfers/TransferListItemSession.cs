@@ -5,8 +5,8 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class TransferListItemSession
 {
     [JsonProperty("provider")]
-    public object? Provider { get; set; }
+    public dynamic? Provider { get; set; }
 
     [JsonProperty("id")]
-    public object? Id { get; set; }
+    public dynamic? Id { get; set; }
 }

@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class ProductFetchResponseData
 {
     [JsonProperty("digital_assets")]
-    public List<object>? DigitalAssets { get; set; }
+    public List<dynamic>? DigitalAssets { get; set; }
 
     [JsonProperty("integration")]
     public long? Integration { get; set; }
@@ -30,16 +30,16 @@ public class ProductFetchResponseData
     public long? Quantity { get; set; }
 
     [JsonProperty("quantity_sold")]
-    public object? QuantitySold { get; set; }
+    public dynamic? QuantitySold { get; set; }
 
     [JsonProperty("type")]
     public string? Type { get; set; }
 
     [JsonProperty("files")]
-    public List<object>? Files { get; set; }
+    public List<dynamic>? Files { get; set; }
 
     [JsonProperty("file_path")]
-    public object? FilePath { get; set; }
+    public dynamic? FilePath { get; set; }
 
     [JsonProperty("is_shippable")]
     public bool? IsShippable { get; set; }
@@ -57,7 +57,7 @@ public class ProductFetchResponseData
     public bool? Active { get; set; }
 
     [JsonProperty("features")]
-    public object? Features { get; set; }
+    public dynamic? Features { get; set; }
 
     [JsonProperty("in_stock")]
     public bool? InStock { get; set; }
@@ -69,31 +69,31 @@ public class ProductFetchResponseData
     public string? Slug { get; set; }
 
     [JsonProperty("success_message")]
-    public object? SuccessMessage { get; set; }
+    public dynamic? SuccessMessage { get; set; }
 
     [JsonProperty("redirect_url")]
-    public object? RedirectUrl { get; set; }
+    public dynamic? RedirectUrl { get; set; }
 
     [JsonProperty("split_code")]
-    public object? SplitCode { get; set; }
+    public dynamic? SplitCode { get; set; }
 
     [JsonProperty("notification_emails")]
-    public object? NotificationEmails { get; set; }
+    public dynamic? NotificationEmails { get; set; }
 
     [JsonProperty("minimum_orderable")]
     public long? MinimumOrderable { get; set; }
 
     [JsonProperty("maximum_orderable")]
-    public object? MaximumOrderable { get; set; }
+    public dynamic? MaximumOrderable { get; set; }
 
     [JsonProperty("low_stock_alert")]
     public bool? LowStockAlert { get; set; }
 
     [JsonProperty("stock_threshold")]
-    public object? StockThreshold { get; set; }
+    public dynamic? StockThreshold { get; set; }
 
     [JsonProperty("expires_in")]
-    public object? ExpiresIn { get; set; }
+    public dynamic? ExpiresIn { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }

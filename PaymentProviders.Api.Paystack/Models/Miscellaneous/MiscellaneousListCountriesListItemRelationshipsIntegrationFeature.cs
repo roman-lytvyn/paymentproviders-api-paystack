@@ -9,5 +9,5 @@ public class MiscellaneousListCountriesListItemRelationshipsIntegrationFeature
     public string? Type { get; set; }
 
     [JsonProperty("data")]
-    public List<object>? Data { get; set; }
+    public List<dynamic>? Data { get; set; }
 }

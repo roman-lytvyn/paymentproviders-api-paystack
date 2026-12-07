@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class OrderFetchResponseData
 {
     [JsonProperty("discounts")]
-    public List<object>? Discounts { get; set; }
+    public List<dynamic>? Discounts { get; set; }
 
     [JsonProperty("order_code")]
     public string? OrderCode { get; set; }
@@ -33,16 +33,16 @@ public class OrderFetchResponseData
     public string? PaidAt { get; set; }
 
     [JsonProperty("shipping_address")]
-    public object? ShippingAddress { get; set; }
+    public dynamic? ShippingAddress { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     [JsonProperty("shipping_fees")]
     public long? ShippingFees { get; set; }
 
     [JsonProperty("shipping_method")]
-    public object? ShippingMethod { get; set; }
+    public dynamic? ShippingMethod { get; set; }
 
     [JsonProperty("is_viewed")]
     public bool? IsViewed { get; set; }
@@ -60,13 +60,13 @@ public class OrderFetchResponseData
     public long? Integration { get; set; }
 
     [JsonProperty("page")]
-    public object? Page { get; set; }
+    public dynamic? Page { get; set; }
 
     [JsonProperty("customer")]
     public OrderFetchResponseDataCustomer? Customer { get; set; }
 
     [JsonProperty("shipping")]
-    public object? Shipping { get; set; }
+    public dynamic? Shipping { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }
@@ -93,5 +93,5 @@ public class OrderFetchResponseData
     public List<OrderItemsArray>? Items { get; set; }
 
     [JsonProperty("discount_amount")]
-    public object? DiscountAmount { get; set; }
+    public dynamic? DiscountAmount { get; set; }
 }

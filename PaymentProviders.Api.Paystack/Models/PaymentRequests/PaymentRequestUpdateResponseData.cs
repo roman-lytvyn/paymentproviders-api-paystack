@@ -30,16 +30,16 @@ public class PaymentRequestUpdateResponseData
     public long? InvoiceNumber { get; set; }
 
     [JsonProperty("description")]
-    public object? Description { get; set; }
+    public dynamic? Description { get; set; }
 
     [JsonProperty("pdf_url")]
     public string? PdfUrl { get; set; }
 
     [JsonProperty("line_items")]
-    public List<object>? LineItems { get; set; }
+    public List<dynamic>? LineItems { get; set; }
 
     [JsonProperty("tax")]
-    public List<object>? Tax { get; set; }
+    public List<dynamic>? Tax { get; set; }
 
     [JsonProperty("request_code")]
     public string? RequestCode { get; set; }
@@ -51,10 +51,10 @@ public class PaymentRequestUpdateResponseData
     public bool? Paid { get; set; }
 
     [JsonProperty("paid_at")]
-    public object? PaidAt { get; set; }
+    public dynamic? PaidAt { get; set; }
 
     [JsonProperty("metadata")]
-    public object? Metadata { get; set; }
+    public dynamic? Metadata { get; set; }
 
     [JsonProperty("notifications")]
     public List<PaymentRequestNotificationsArray>? Notifications { get; set; }
@@ -69,8 +69,8 @@ public class PaymentRequestUpdateResponseData
     public string? CreatedAt { get; set; }
 
     [JsonProperty("discount")]
-    public object? Discount { get; set; }
+    public dynamic? Discount { get; set; }
 
     [JsonProperty("split_code")]
-    public object? SplitCode { get; set; }
+    public dynamic? SplitCode { get; set; }
 }

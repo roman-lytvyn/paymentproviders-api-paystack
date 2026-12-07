@@ -36,7 +36,7 @@ public class SubscriptionListItem
     public string? NextPaymentDate { get; set; }
 
     [JsonProperty("open_invoice")]
-    public object? OpenInvoice { get; set; }
+    public dynamic? OpenInvoice { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }
@@ -57,14 +57,14 @@ public class SubscriptionListItem
     public long? InvoiceLimit { get; set; }
 
     [JsonProperty("split_code")]
-    public object? SplitCode { get; set; }
+    public dynamic? SplitCode { get; set; }
 
     [JsonProperty("payments_count")]
     public long? PaymentsCount { get; set; }
 
     [JsonProperty("most_recent_invoice")]
-    public object? MostRecentInvoice { get; set; }
+    public dynamic? MostRecentInvoice { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 }

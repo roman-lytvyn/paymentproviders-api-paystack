@@ -14,7 +14,7 @@ public class TransactionVerifyResponseDataPlanObject
     public string? PlanCode { get; set; }
 
     [JsonProperty("description")]
-    public object? Description { get; set; }
+    public dynamic? Description { get; set; }
 
     [JsonProperty("amount")]
     public long? Amount { get; set; }

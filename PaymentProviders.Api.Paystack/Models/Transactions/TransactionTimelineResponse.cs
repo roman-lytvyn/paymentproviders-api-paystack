@@ -12,5 +12,5 @@ public class TransactionTimelineResponse
     public string? Message { get; set; }
 
     [JsonProperty("data")]
-    public Dictionary<string, object>? Data { get; set; }
+    public Dictionary<string, dynamic>? Data { get; set; }
 }

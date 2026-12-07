@@ -32,7 +32,7 @@ public class PageProductsArray
     public string? Type { get; set; }
 
     [JsonProperty("features")]
-    public object? Features { get; set; }
+    public dynamic? Features { get; set; }
 
     [JsonProperty("is_shippable")]
     public long? IsShippable { get; set; }

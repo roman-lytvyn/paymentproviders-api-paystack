@@ -30,7 +30,7 @@ public class TransferVerifyResponseDataRecipient
     public long? Integration { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     [JsonProperty("name")]
     public string? Name { get; set; }

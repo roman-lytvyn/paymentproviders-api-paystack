@@ -29,7 +29,7 @@ public class DedicatedNubanFetchResponseData
     public string? Currency { get; set; }
 
     [JsonProperty("split_config")]
-    public object? SplitConfig { get; set; }
+    public dynamic? SplitConfig { get; set; }
 
     [JsonProperty("active")]
     public bool? Active { get; set; }

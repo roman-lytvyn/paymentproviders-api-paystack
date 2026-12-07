@@ -6,10 +6,10 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class PlanListItem
 {
     [JsonProperty("subscriptions")]
-    public List<object>? Subscriptions { get; set; }
+    public List<dynamic>? Subscriptions { get; set; }
 
     [JsonProperty("pages")]
-    public List<object>? Pages { get; set; }
+    public List<dynamic>? Pages { get; set; }
 
     [JsonProperty("domain")]
     public string? Domain { get; set; }
@@ -21,7 +21,7 @@ public class PlanListItem
     public string? PlanCode { get; set; }
 
     [JsonProperty("description")]
-    public object? Description { get; set; }
+    public dynamic? Description { get; set; }
 
     [JsonProperty("amount")]
     public long? Amount { get; set; }
@@ -42,10 +42,10 @@ public class PlanListItem
     public bool? HostedPage { get; set; }
 
     [JsonProperty("hosted_page_url")]
-    public object? HostedPageUrl { get; set; }
+    public dynamic? HostedPageUrl { get; set; }
 
     [JsonProperty("hosted_page_summary")]
-    public object? HostedPageSummary { get; set; }
+    public dynamic? HostedPageSummary { get; set; }
 
     [JsonProperty("currency")]
     public string? Currency { get; set; }

@@ -30,7 +30,7 @@ public class MiscellaneousListCountriesListItemRelationshipsCurrencySupportedCur
     public MiscellaneousListCountriesListItemRelationshipsCurrencySupportedCurrenciesUSDBankAccountNumberPattern? AccountNumberPattern { get; set; }
 
     [JsonProperty("documents")]
-    public List<object>? Documents { get; set; }
+    public List<dynamic>? Documents { get; set; }
 
     [JsonProperty("notices")]
     public List<string>? Notices { get; set; }

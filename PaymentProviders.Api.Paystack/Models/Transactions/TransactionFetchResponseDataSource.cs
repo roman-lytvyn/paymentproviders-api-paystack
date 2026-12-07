@@ -11,5 +11,5 @@ public class TransactionFetchResponseDataSource
     public string? Source { get; set; }
 
     [JsonProperty("identifier")]
-    public object? Identifier { get; set; }
+    public dynamic? Identifier { get; set; }
 }

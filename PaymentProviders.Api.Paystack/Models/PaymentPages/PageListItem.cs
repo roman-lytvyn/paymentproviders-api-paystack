@@ -9,7 +9,7 @@ public class PageListItem
     public long? Integration { get; set; }
 
     [JsonProperty("plan")]
-    public object? Plan { get; set; }
+    public dynamic? Plan { get; set; }
 
     [JsonProperty("domain")]
     public string? Domain { get; set; }
@@ -30,7 +30,7 @@ public class PageListItem
     public string? Slug { get; set; }
 
     [JsonProperty("custom_fields")]
-    public List<object>? CustomFields { get; set; }
+    public List<dynamic>? CustomFields { get; set; }
 
     [JsonProperty("type")]
     public string? Type { get; set; }
@@ -54,13 +54,13 @@ public class PageListItem
     public bool? Migrate { get; set; }
 
     [JsonProperty("notification_email")]
-    public object? NotificationEmail { get; set; }
+    public dynamic? NotificationEmail { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     [JsonProperty("split_code")]
-    public object? SplitCode { get; set; }
+    public dynamic? SplitCode { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }

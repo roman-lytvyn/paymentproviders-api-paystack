@@ -18,7 +18,7 @@ public class TransferFetchResponseData
     public string? Domain { get; set; }
 
     [JsonProperty("failures")]
-    public object? Failures { get; set; }
+    public dynamic? Failures { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }
@@ -36,13 +36,13 @@ public class TransferFetchResponseData
     public string? Source { get; set; }
 
     [JsonProperty("source_details")]
-    public object? SourceDetails { get; set; }
+    public dynamic? SourceDetails { get; set; }
 
     [JsonProperty("status")]
     public string? Status { get; set; }
 
     [JsonProperty("titan_code")]
-    public object? TitanCode { get; set; }
+    public dynamic? TitanCode { get; set; }
 
     [JsonProperty("transfer_code")]
     public string? TransferCode { get; set; }
@@ -51,7 +51,7 @@ public class TransferFetchResponseData
     public long? Request { get; set; }
 
     [JsonProperty("transferred_at")]
-    public object? TransferredAt { get; set; }
+    public dynamic? TransferredAt { get; set; }
 
     [JsonProperty("updatedAt")]
     public string? UpdatedAt { get; set; }

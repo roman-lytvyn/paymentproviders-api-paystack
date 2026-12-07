@@ -21,7 +21,7 @@ public class DisputeListItemTransaction
     public long? Amount { get; set; }
 
     [JsonProperty("message")]
-    public object? Message { get; set; }
+    public dynamic? Message { get; set; }
 
     [JsonProperty("gateway_response")]
     public string? GatewayResponse { get; set; }
@@ -54,22 +54,22 @@ public class DisputeListItemTransaction
     public long? FeesSplit { get; set; }
 
     [JsonProperty("authorization")]
-    public Dictionary<string, object>? Authorization { get; set; }
+    public Dictionary<string, dynamic>? Authorization { get; set; }
 
     [JsonProperty("customer")]
-    public object? Customer { get; set; }
+    public dynamic? Customer { get; set; }
 
     [JsonProperty("plan")]
-    public Dictionary<string, object>? Plan { get; set; }
+    public Dictionary<string, dynamic>? Plan { get; set; }
 
     [JsonProperty("subaccount")]
-    public Dictionary<string, object>? Subaccount { get; set; }
+    public Dictionary<string, dynamic>? Subaccount { get; set; }
 
     [JsonProperty("split")]
-    public Dictionary<string, object>? Split { get; set; }
+    public Dictionary<string, dynamic>? Split { get; set; }
 
     [JsonProperty("order_id")]
-    public object? OrderId { get; set; }
+    public dynamic? OrderId { get; set; }
 
     [JsonProperty("paidAt")]
     public string? PaidAtValue { get; set; }
@@ -78,14 +78,14 @@ public class DisputeListItemTransaction
     public string? CreatedAtValue { get; set; }
 
     [JsonProperty("pos_transaction_data")]
-    public object? PosTransactionData { get; set; }
+    public dynamic? PosTransactionData { get; set; }
 
     [JsonProperty("source")]
-    public object? Source { get; set; }
+    public dynamic? Source { get; set; }
 
     [JsonProperty("fees_breakdown")]
-    public object? FeesBreakdown { get; set; }
+    public dynamic? FeesBreakdown { get; set; }
 
     [JsonProperty("connect")]
-    public object? Connect { get; set; }
+    public dynamic? Connect { get; set; }
 }

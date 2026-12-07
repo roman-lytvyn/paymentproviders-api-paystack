@@ -38,10 +38,10 @@ public class WebhookEventLog
     public string? WebhookUrlCode { get; set; }
 
     [JsonProperty("event_payload")]
-    public object? EventPayload { get; set; }
+    public dynamic? EventPayload { get; set; }
 
     [JsonProperty("merchant_response_body")]
-    public object? MerchantResponseBody { get; set; }
+    public dynamic? MerchantResponseBody { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }

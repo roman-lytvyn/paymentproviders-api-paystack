@@ -18,19 +18,19 @@ public class TransactionFetchResponseData
     public string? Reference { get; set; }
 
     [JsonProperty("receipt_number")]
-    public object? ReceiptNumber { get; set; }
+    public dynamic? ReceiptNumber { get; set; }
 
     [JsonProperty("amount")]
     public long? Amount { get; set; }
 
     [JsonProperty("message")]
-    public object? Message { get; set; }
+    public dynamic? Message { get; set; }
 
     [JsonProperty("gateway_response")]
     public string? GatewayResponse { get; set; }
 
     [JsonProperty("helpdesk_link")]
-    public object? HelpdeskLink { get; set; }
+    public dynamic? HelpdeskLink { get; set; }
 
     [JsonProperty("paid_at")]
     public string? PaidAt { get; set; }
@@ -66,16 +66,16 @@ public class TransactionFetchResponseData
     public TransactionFetchResponseDataCustomer? Customer { get; set; }
 
     [JsonProperty("plan")]
-    public Dictionary<string, object>? Plan { get; set; }
+    public Dictionary<string, dynamic>? Plan { get; set; }
 
     [JsonProperty("subaccount")]
-    public Dictionary<string, object>? Subaccount { get; set; }
+    public Dictionary<string, dynamic>? Subaccount { get; set; }
 
     [JsonProperty("split")]
-    public Dictionary<string, object>? Split { get; set; }
+    public Dictionary<string, dynamic>? Split { get; set; }
 
     [JsonProperty("order_id")]
-    public object? OrderId { get; set; }
+    public dynamic? OrderId { get; set; }
 
     [JsonProperty("paidAt")]
     public string? PaidAtValue { get; set; }
@@ -87,14 +87,14 @@ public class TransactionFetchResponseData
     public long? RequestedAmount { get; set; }
 
     [JsonProperty("pos_transaction_data")]
-    public object? PosTransactionData { get; set; }
+    public dynamic? PosTransactionData { get; set; }
 
     [JsonProperty("source")]
     public TransactionFetchResponseDataSource? Source { get; set; }
 
     [JsonProperty("fees_breakdown")]
-    public object? FeesBreakdown { get; set; }
+    public dynamic? FeesBreakdown { get; set; }
 
     [JsonProperty("connect")]
-    public object? Connect { get; set; }
+    public dynamic? Connect { get; set; }
 }

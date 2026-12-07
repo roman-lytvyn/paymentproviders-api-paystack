@@ -53,31 +53,31 @@ public class OrderFetchProductListItem
     public long? Quantity { get; set; }
 
     [JsonProperty("variant_id")]
-    public object? VariantId { get; set; }
+    public dynamic? VariantId { get; set; }
 
     [JsonProperty("variant_price")]
-    public object? VariantPrice { get; set; }
+    public dynamic? VariantPrice { get; set; }
 
     [JsonProperty("variant_code")]
-    public object? VariantCode { get; set; }
+    public dynamic? VariantCode { get; set; }
 
     [JsonProperty("amount")]
     public long? Amount { get; set; }
 
     [JsonProperty("shipping_method")]
-    public object? ShippingMethod { get; set; }
+    public dynamic? ShippingMethod { get; set; }
 
     [JsonProperty("status")]
     public string? Status { get; set; }
 
     [JsonProperty("shipping_address")]
-    public object? ShippingAddress { get; set; }
+    public dynamic? ShippingAddress { get; set; }
 
     [JsonProperty("refunded")]
     public bool? Refunded { get; set; }
 
     [JsonProperty("shipping")]
-    public object? Shipping { get; set; }
+    public dynamic? Shipping { get; set; }
 
     [JsonProperty("paid_at")]
     public string? PaidAt { get; set; }
@@ -92,10 +92,10 @@ public class OrderFetchProductListItem
     public long? IsViewed { get; set; }
 
     [JsonProperty("delivery_note")]
-    public object? DeliveryNote { get; set; }
+    public dynamic? DeliveryNote { get; set; }
 
     [JsonProperty("shipping_fee")]
-    public object? ShippingFee { get; set; }
+    public dynamic? ShippingFee { get; set; }
 
     [JsonProperty("amount_paid")]
     public long? AmountPaid { get; set; }

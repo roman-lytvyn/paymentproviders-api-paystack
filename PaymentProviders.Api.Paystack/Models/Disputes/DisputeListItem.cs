@@ -18,7 +18,7 @@ public class DisputeListItem
     public string? Status { get; set; }
 
     [JsonProperty("resolution")]
-    public object? Resolution { get; set; }
+    public dynamic? Resolution { get; set; }
 
     [JsonProperty("domain")]
     public string? Domain { get; set; }
@@ -27,7 +27,7 @@ public class DisputeListItem
     public DisputeListItemTransaction? Transaction { get; set; }
 
     [JsonProperty("transaction_reference")]
-    public object? TransactionReference { get; set; }
+    public dynamic? TransactionReference { get; set; }
 
     [JsonProperty("category")]
     public string? Category { get; set; }
@@ -42,19 +42,19 @@ public class DisputeListItem
     public string? Last4 { get; set; }
 
     [JsonProperty("dueAt")]
-    public object? DueAt { get; set; }
+    public dynamic? DueAt { get; set; }
 
     [JsonProperty("resolvedAt")]
-    public object? ResolvedAt { get; set; }
+    public dynamic? ResolvedAt { get; set; }
 
     [JsonProperty("evidence")]
-    public object? Evidence { get; set; }
+    public dynamic? Evidence { get; set; }
 
     [JsonProperty("attachments")]
-    public object? Attachments { get; set; }
+    public dynamic? Attachments { get; set; }
 
     [JsonProperty("note")]
-    public object? Note { get; set; }
+    public dynamic? Note { get; set; }
 
     [JsonProperty("history")]
     public List<DisputeHistoryArray>? History { get; set; }

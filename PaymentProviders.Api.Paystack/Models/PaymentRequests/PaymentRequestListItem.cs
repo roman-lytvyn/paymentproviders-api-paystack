@@ -51,13 +51,13 @@ public class PaymentRequestListItem
     public bool? Paid { get; set; }
 
     [JsonProperty("paid_at")]
-    public object? PaidAt { get; set; }
+    public dynamic? PaidAt { get; set; }
 
     [JsonProperty("metadata")]
-    public object? Metadata { get; set; }
+    public dynamic? Metadata { get; set; }
 
     [JsonProperty("notifications")]
-    public List<object>? Notifications { get; set; }
+    public List<dynamic>? Notifications { get; set; }
 
     [JsonProperty("offline_reference")]
     public string? OfflineReference { get; set; }
@@ -69,7 +69,7 @@ public class PaymentRequestListItem
     public string? CreatedAt { get; set; }
 
     [JsonProperty("discount")]
-    public object? Discount { get; set; }
+    public dynamic? Discount { get; set; }
 
     [JsonProperty("split_code")]
     public string? SplitCode { get; set; }

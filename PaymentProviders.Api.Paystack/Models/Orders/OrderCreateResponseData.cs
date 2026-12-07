@@ -6,13 +6,13 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class OrderCreateResponseData
 {
     [JsonProperty("discounts")]
-    public List<object>? Discounts { get; set; }
+    public List<dynamic>? Discounts { get; set; }
 
     [JsonProperty("currency")]
     public string? Currency { get; set; }
 
     [JsonProperty("shipping_address")]
-    public object? ShippingAddress { get; set; }
+    public dynamic? ShippingAddress { get; set; }
 
     [JsonProperty("integration")]
     public long? Integration { get; set; }
@@ -42,7 +42,7 @@ public class OrderCreateResponseData
     public OrderCreateResponseDataShippingMethod? ShippingMethod { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     [JsonProperty("order_code")]
     public string? OrderCode { get; set; }
@@ -57,7 +57,7 @@ public class OrderCreateResponseData
     public bool? IsViewed { get; set; }
 
     [JsonProperty("expiration_date")]
-    public object? ExpirationDate { get; set; }
+    public dynamic? ExpirationDate { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }
@@ -69,7 +69,7 @@ public class OrderCreateResponseData
     public string? UpdatedAt { get; set; }
 
     [JsonProperty("items")]
-    public List<object>? Items { get; set; }
+    public List<dynamic>? Items { get; set; }
 
     [JsonProperty("pay_for_me_code")]
     public string? PayForMeCode { get; set; }

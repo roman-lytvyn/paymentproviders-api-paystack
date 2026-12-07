@@ -6,7 +6,7 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class StorefrontCreateResponseData
 {
     [JsonProperty("social_media")]
-    public List<object>? SocialMedia { get; set; }
+    public List<dynamic>? SocialMedia { get; set; }
 
     [JsonProperty("contacts")]
     public List<StorefrontContactsArray>? Contacts { get; set; }
@@ -21,16 +21,16 @@ public class StorefrontCreateResponseData
     public string? Currency { get; set; }
 
     [JsonProperty("welcome_message")]
-    public object? WelcomeMessage { get; set; }
+    public dynamic? WelcomeMessage { get; set; }
 
     [JsonProperty("success_message")]
-    public object? SuccessMessage { get; set; }
+    public dynamic? SuccessMessage { get; set; }
 
     [JsonProperty("redirect_url")]
-    public object? RedirectUrl { get; set; }
+    public dynamic? RedirectUrl { get; set; }
 
     [JsonProperty("description")]
-    public object? Description { get; set; }
+    public dynamic? Description { get; set; }
 
     [JsonProperty("delivery_note")]
     public string? DeliveryNote { get; set; }
@@ -51,10 +51,10 @@ public class StorefrontCreateResponseData
     public string? Domain { get; set; }
 
     [JsonProperty("digital_product_expiry")]
-    public object? DigitalProductExpiry { get; set; }
+    public dynamic? DigitalProductExpiry { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }
@@ -66,8 +66,8 @@ public class StorefrontCreateResponseData
     public string? UpdatedAt { get; set; }
 
     [JsonProperty("products")]
-    public List<object>? Products { get; set; }
+    public List<dynamic>? Products { get; set; }
 
     [JsonProperty("shipping_fees")]
-    public List<object>? ShippingFees { get; set; }
+    public List<dynamic>? ShippingFees { get; set; }
 }

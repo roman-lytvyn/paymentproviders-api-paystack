@@ -18,7 +18,7 @@ public class ChargeCreateResponseData
     public string? Reference { get; set; }
 
     [JsonProperty("receipt_number")]
-    public object? ReceiptNumber { get; set; }
+    public dynamic? ReceiptNumber { get; set; }
 
     [JsonProperty("amount")]
     public long? Amount { get; set; }
@@ -63,13 +63,13 @@ public class ChargeCreateResponseData
     public ChargeCreateResponseDataCustomer? Customer { get; set; }
 
     [JsonProperty("plan")]
-    public object? Plan { get; set; }
+    public dynamic? Plan { get; set; }
 
     [JsonProperty("split")]
-    public Dictionary<string, object>? Split { get; set; }
+    public Dictionary<string, dynamic>? Split { get; set; }
 
     [JsonProperty("order_id")]
-    public object? OrderId { get; set; }
+    public dynamic? OrderId { get; set; }
 
     [JsonProperty("paidAt")]
     public string? PaidAtValue { get; set; }
@@ -81,23 +81,23 @@ public class ChargeCreateResponseData
     public long? RequestedAmount { get; set; }
 
     [JsonProperty("pos_transaction_data")]
-    public object? PosTransactionData { get; set; }
+    public dynamic? PosTransactionData { get; set; }
 
     [JsonProperty("source")]
-    public object? Source { get; set; }
+    public dynamic? Source { get; set; }
 
     [JsonProperty("fees_breakdown")]
-    public object? FeesBreakdown { get; set; }
+    public dynamic? FeesBreakdown { get; set; }
 
     [JsonProperty("connect")]
-    public object? Connect { get; set; }
+    public dynamic? Connect { get; set; }
 
     [JsonProperty("transaction_date")]
     public string? TransactionDate { get; set; }
 
     [JsonProperty("plan_object")]
-    public Dictionary<string, object>? PlanObject { get; set; }
+    public Dictionary<string, dynamic>? PlanObject { get; set; }
 
     [JsonProperty("subaccount")]
-    public Dictionary<string, object>? Subaccount { get; set; }
+    public Dictionary<string, dynamic>? Subaccount { get; set; }
 }

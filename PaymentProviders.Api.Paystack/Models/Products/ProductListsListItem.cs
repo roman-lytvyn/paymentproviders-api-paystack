@@ -51,25 +51,25 @@ public class ProductListsListItem
     public ProductListsListItemMetadata? Metadata { get; set; }
 
     [JsonProperty("files")]
-    public List<object>? Files { get; set; }
+    public List<dynamic>? Files { get; set; }
 
     [JsonProperty("success_message")]
-    public object? SuccessMessage { get; set; }
+    public dynamic? SuccessMessage { get; set; }
 
     [JsonProperty("redirect_url")]
-    public object? RedirectUrl { get; set; }
+    public dynamic? RedirectUrl { get; set; }
 
     [JsonProperty("split_code")]
-    public object? SplitCode { get; set; }
+    public dynamic? SplitCode { get; set; }
 
     [JsonProperty("notification_emails")]
-    public object? NotificationEmails { get; set; }
+    public dynamic? NotificationEmails { get; set; }
 
     [JsonProperty("minimum_orderable")]
     public long? MinimumOrderable { get; set; }
 
     [JsonProperty("maximum_orderable")]
-    public object? MaximumOrderable { get; set; }
+    public dynamic? MaximumOrderable { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }
@@ -78,10 +78,10 @@ public class ProductListsListItem
     public string? UpdatedAt { get; set; }
 
     [JsonProperty("digital_assets")]
-    public List<object>? DigitalAssets { get; set; }
+    public List<dynamic>? DigitalAssets { get; set; }
 
     [JsonProperty("variant_options")]
-    public List<object>? VariantOptions { get; set; }
+    public List<dynamic>? VariantOptions { get; set; }
 
     [JsonProperty("is_shippable")]
     public bool? IsShippable { get; set; }

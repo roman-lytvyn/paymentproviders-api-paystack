@@ -27,7 +27,7 @@ public class ChargeSubmitOtpResponseData
     public string? RedirectUrl { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     [JsonProperty("gateway_response")]
     public string? GatewayResponse { get; set; }

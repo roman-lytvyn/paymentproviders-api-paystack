@@ -27,7 +27,7 @@ public class MiscellaneousListCountriesListItemRelationshipsCurrencySupportedCur
     public MiscellaneousListCountriesListItemRelationshipsCurrencySupportedCurrenciesNGNBankAccountNumberPattern? AccountNumberPattern { get; set; }
 
     [JsonProperty("documents")]
-    public List<object>? Documents { get; set; }
+    public List<dynamic>? Documents { get; set; }
 
     [JsonProperty("show_account_number_tooltip")]
     public bool? ShowAccountNumberTooltip { get; set; }

@@ -27,7 +27,7 @@ public class TransferRecipientFetchResponseData
     public string? Description { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     [JsonProperty("recipient_code")]
     public string? RecipientCode { get; set; }

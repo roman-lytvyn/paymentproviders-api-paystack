@@ -6,13 +6,13 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class CustomerWhitelistBlacklistResponseData
 {
     [JsonProperty("transactions")]
-    public List<object>? Transactions { get; set; }
+    public List<dynamic>? Transactions { get; set; }
 
     [JsonProperty("subscriptions")]
-    public List<object>? Subscriptions { get; set; }
+    public List<dynamic>? Subscriptions { get; set; }
 
     [JsonProperty("authorizations")]
-    public List<object>? Authorizations { get; set; }
+    public List<dynamic>? Authorizations { get; set; }
 
     [JsonProperty("first_name")]
     public string? FirstName { get; set; }
@@ -27,7 +27,7 @@ public class CustomerWhitelistBlacklistResponseData
     public string? Phone { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     [JsonProperty("domain")]
     public string? Domain { get; set; }
@@ -54,5 +54,5 @@ public class CustomerWhitelistBlacklistResponseData
     public bool? Identified { get; set; }
 
     [JsonProperty("identifications")]
-    public object? Identifications { get; set; }
+    public dynamic? Identifications { get; set; }
 }

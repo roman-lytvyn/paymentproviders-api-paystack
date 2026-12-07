@@ -8,7 +8,7 @@ public class TransferFeesBreakdownArray
     public string? Amount { get; set; }
 
     [JsonProperty("formula")]
-    public object? Formula { get; set; }
+    public dynamic? Formula { get; set; }
 
     [JsonProperty("type")]
     public string? Type { get; set; }

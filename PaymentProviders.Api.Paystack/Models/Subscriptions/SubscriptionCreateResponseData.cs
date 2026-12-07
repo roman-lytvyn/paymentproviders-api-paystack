@@ -36,7 +36,7 @@ public class SubscriptionCreateResponseData
     public long? InvoiceLimit { get; set; }
 
     [JsonProperty("split_code")]
-    public object? SplitCode { get; set; }
+    public dynamic? SplitCode { get; set; }
 
     [JsonProperty("subscription_code")]
     public string? SubscriptionCode { get; set; }
@@ -48,7 +48,7 @@ public class SubscriptionCreateResponseData
     public long? Id { get; set; }
 
     [JsonProperty("cancelledAt")]
-    public object? CancelledAt { get; set; }
+    public dynamic? CancelledAt { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }
@@ -69,5 +69,5 @@ public class SubscriptionCreateResponseData
     public string? OpenInvoice { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 }

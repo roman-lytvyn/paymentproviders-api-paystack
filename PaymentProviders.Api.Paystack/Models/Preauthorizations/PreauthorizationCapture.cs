@@ -38,20 +38,20 @@ public class PreauthorizationCapture
     public string? Channel { get; set; }
 
     [JsonProperty("metadata")]
-    public object? Metadata { get; set; }
+    public dynamic? Metadata { get; set; }
 
     [JsonProperty("authorization")]
-    public object? Authorization { get; set; }
+    public dynamic? Authorization { get; set; }
 
     [JsonProperty("customer")]
-    public object? Customer { get; set; }
+    public dynamic? Customer { get; set; }
 
     [JsonProperty("ip_address")]
     public string? IpAddress { get; set; }
 
     [JsonProperty("log")]
-    public object? Log { get; set; }
+    public dynamic? Log { get; set; }
 
     [JsonProperty("plan")]
-    public object? Plan { get; set; }
+    public dynamic? Plan { get; set; }
 }

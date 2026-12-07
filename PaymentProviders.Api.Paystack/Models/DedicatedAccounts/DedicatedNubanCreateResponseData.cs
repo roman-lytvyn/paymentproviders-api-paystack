@@ -20,7 +20,7 @@ public class DedicatedNubanCreateResponseData
     public string? Currency { get; set; }
 
     [JsonProperty("metadata")]
-    public object? Metadata { get; set; }
+    public dynamic? Metadata { get; set; }
 
     [JsonProperty("active")]
     public bool? Active { get; set; }

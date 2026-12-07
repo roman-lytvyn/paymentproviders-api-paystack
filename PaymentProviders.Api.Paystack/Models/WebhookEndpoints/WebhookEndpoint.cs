@@ -17,7 +17,7 @@ public class WebhookEndpoint
     public bool? Enabled { get; set; }
 
     [JsonProperty("events")]
-    public object? Events { get; set; }
+    public dynamic? Events { get; set; }
 
     [JsonProperty("event_count")]
     public long? EventCount { get; set; }

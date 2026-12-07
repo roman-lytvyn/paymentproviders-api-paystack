@@ -29,13 +29,13 @@ public class TransactionPartialDebitResponseData
     public string? GatewayResponse { get; set; }
 
     [JsonProperty("message")]
-    public object? Message { get; set; }
+    public dynamic? Message { get; set; }
 
     [JsonProperty("channel")]
     public string? Channel { get; set; }
 
     [JsonProperty("ip_address")]
-    public object? IpAddress { get; set; }
+    public dynamic? IpAddress { get; set; }
 
     [JsonProperty("log")]
     public TransactionPartialDebitResponseDataLog? Log { get; set; }

@@ -41,16 +41,16 @@ public class Preauthorization
     public long? TransactionId { get; set; }
 
     [JsonProperty("gateway_response")]
-    public object? GatewayResponse { get; set; }
+    public dynamic? GatewayResponse { get; set; }
 
     [JsonProperty("metadata")]
-    public object? Metadata { get; set; }
+    public dynamic? Metadata { get; set; }
 
     [JsonProperty("authorization")]
-    public object? Authorization { get; set; }
+    public dynamic? Authorization { get; set; }
 
     [JsonProperty("customer")]
-    public object? Customer { get; set; }
+    public dynamic? Customer { get; set; }
 
     [JsonProperty("merchant_id")]
     public long? MerchantId { get; set; }
@@ -65,5 +65,5 @@ public class Preauthorization
     public string? SplitCode { get; set; }
 
     [JsonProperty("split")]
-    public object? Split { get; set; }
+    public dynamic? Split { get; set; }
 }

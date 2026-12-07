@@ -33,7 +33,7 @@ public class VirtualTerminalAddSplitCodeResponseData
     public string? BearerType { get; set; }
 
     [JsonProperty("bearer_subaccount")]
-    public object? BearerSubaccount { get; set; }
+    public dynamic? BearerSubaccount { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }

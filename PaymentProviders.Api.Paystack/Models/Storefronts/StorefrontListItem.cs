@@ -21,20 +21,20 @@ public class StorefrontListItem
     public string? Status { get; set; }
 
     [JsonProperty("revenue")]
-    public object? Revenue { get; set; }
+    public dynamic? Revenue { get; set; }
 
     [JsonProperty("currency")]
     public string? Currency { get; set; }
 
     [JsonProperty("products")]
-    public List<object>? Products { get; set; }
+    public List<dynamic>? Products { get; set; }
 
     [JsonProperty("contacts")]
-    public List<object>? Contacts { get; set; }
+    public List<dynamic>? Contacts { get; set; }
 
     [JsonProperty("social_media")]
-    public List<object>? SocialMedia { get; set; }
+    public List<dynamic>? SocialMedia { get; set; }
 
     [JsonProperty("shipping_fees")]
-    public List<object>? ShippingFees { get; set; }
+    public List<dynamic>? ShippingFees { get; set; }
 }

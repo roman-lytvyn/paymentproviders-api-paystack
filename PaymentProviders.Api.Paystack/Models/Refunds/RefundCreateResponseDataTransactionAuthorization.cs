@@ -5,11 +5,11 @@ namespace PaymentProviders.Api.Paystack.Models;
 public class RefundCreateResponseDataTransactionAuthorization
 {
     [JsonProperty("exp_month")]
-    public object? ExpMonth { get; set; }
+    public dynamic? ExpMonth { get; set; }
 
     [JsonProperty("exp_year")]
-    public object? ExpYear { get; set; }
+    public dynamic? ExpYear { get; set; }
 
     [JsonProperty("account_name")]
-    public object? AccountName { get; set; }
+    public dynamic? AccountName { get; set; }
 }

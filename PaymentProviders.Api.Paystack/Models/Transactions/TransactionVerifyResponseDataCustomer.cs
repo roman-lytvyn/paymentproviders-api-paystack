@@ -23,7 +23,7 @@ public class TransactionVerifyResponseDataCustomer
     public string? Phone { get; set; }
 
     [JsonProperty("metadata")]
-    public object? Metadata { get; set; }
+    public dynamic? Metadata { get; set; }
 
     [JsonProperty("risk_action")]
     public string? RiskAction { get; set; }

@@ -12,5 +12,5 @@ public class ProductFetchResponseDataShippingFields
     public string? ShippingAddress { get; set; }
 
     [JsonProperty("shipping_fees")]
-    public List<object>? ShippingFees { get; set; }
+    public List<dynamic>? ShippingFees { get; set; }
 }

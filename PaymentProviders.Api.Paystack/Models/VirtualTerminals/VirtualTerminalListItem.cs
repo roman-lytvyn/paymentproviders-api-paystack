@@ -21,7 +21,7 @@ public class VirtualTerminalListItem
     public string? Domain { get; set; }
 
     [JsonProperty("paymentMethods")]
-    public List<object>? PaymentMethods { get; set; }
+    public List<dynamic>? PaymentMethods { get; set; }
 
     [JsonProperty("active")]
     public bool? Active { get; set; }

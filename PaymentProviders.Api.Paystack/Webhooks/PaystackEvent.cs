@@ -13,7 +13,7 @@ public class PaystackEvent
 
 	/// <summary>What the event is about: an object for most events, a list for some.</summary>
 	[JsonProperty("data")]
-	public JToken? Data { get; set; }
+	public dynamic? Data { get; set; }
 
 	/// <summary>The data read as <typeparamref name="T"/>.</summary>
 	public T? ReadData<T>() where T : class =>

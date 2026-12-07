@@ -21,7 +21,7 @@ public class DisputeListTransactionResponseData
     public string? Bin { get; set; }
 
     [JsonProperty("transaction_reference")]
-    public object? TransactionReference { get; set; }
+    public dynamic? TransactionReference { get; set; }
 
     [JsonProperty("merchant_transaction_reference")]
     public string? MerchantTransactionReference { get; set; }
@@ -36,16 +36,16 @@ public class DisputeListTransactionResponseData
     public string? Domain { get; set; }
 
     [JsonProperty("resolution")]
-    public object? Resolution { get; set; }
+    public dynamic? Resolution { get; set; }
 
     [JsonProperty("category")]
     public string? Category { get; set; }
 
     [JsonProperty("note")]
-    public object? Note { get; set; }
+    public dynamic? Note { get; set; }
 
     [JsonProperty("attachments")]
-    public object? Attachments { get; set; }
+    public dynamic? Attachments { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }
@@ -60,10 +60,10 @@ public class DisputeListTransactionResponseData
     public long? CreatedBy { get; set; }
 
     [JsonProperty("evidence")]
-    public object? Evidence { get; set; }
+    public dynamic? Evidence { get; set; }
 
     [JsonProperty("resolvedAt")]
-    public object? ResolvedAt { get; set; }
+    public dynamic? ResolvedAt { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }
@@ -72,5 +72,5 @@ public class DisputeListTransactionResponseData
     public string? UpdatedAt { get; set; }
 
     [JsonProperty("dueAt")]
-    public object? DueAt { get; set; }
+    public dynamic? DueAt { get; set; }
 }
