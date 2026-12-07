@@ -24,6 +24,7 @@ public sealed partial class PaystackApiClient
 		var transportHandler = innerHandler ?? new HttpClientHandler();
 		var handler = logger != null ? new HttpLoggingHandler(logger, transportHandler) : transportHandler;
 		var httpClient = new HttpClient(handler) { BaseAddress = new Uri("https://api.paystack.co") };
+		httpClient.DefaultRequestHeaders.UserAgent.Add(new System.Net.Http.Headers.ProductInfoHeaderValue("PaymentProviders.Api.Paystack", typeof(PaystackApiClient).Assembly.GetName().Version?.ToString(3)));
 		httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", settings.SecretKey);
 		if (settings.Timeout != null)
 			httpClient.Timeout = settings.Timeout.Value;
