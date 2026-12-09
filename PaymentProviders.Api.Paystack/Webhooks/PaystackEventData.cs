@@ -1,5 +1,3 @@
-using Newtonsoft.Json.Linq;
-using Newtonsoft.Json;
 using PaymentProviders.Api.Paystack.Models;
 
 namespace PaymentProviders.Api.Paystack.Webhooks;
@@ -33,29 +31,4 @@ public class PaystackEventData
 
 	/// <summary>The data of every other event, as sent.</summary>
 	public Dictionary<string, dynamic>? Other { get; set; }
-
-	internal static PaystackEventData Read(string? type, JToken? data, JsonSerializer serializer)
-	{
-		var result = new PaystackEventData();
-		if (data is not JObject obj)
-			return result;
-
-		if (type == PaystackEventTypes.ChargeSuccess || type == PaystackEventTypes.ChargeFailed)
-			result.Transaction = obj.ToObject<TransactionVerifyResponseData>(serializer);
-		else if (type != null && type.StartsWith("charge.dispute.", StringComparison.Ordinal))
-			result.Dispute = obj.ToObject<DisputeFetchResponseData>(serializer);
-		else if (type != null && type.StartsWith("transfer.", StringComparison.Ordinal))
-			result.Transfer = obj.ToObject<TransferVerifyResponseData>(serializer);
-		else if (type != null && type.StartsWith("refund.", StringComparison.Ordinal))
-			result.Refund = obj.ToObject<RefundFetchResponseData>(serializer);
-		else if (type == PaystackEventTypes.SubscriptionCreate || type == PaystackEventTypes.SubscriptionDisable || type == PaystackEventTypes.SubscriptionNotRenew)
-			result.Subscription = obj.ToObject<SubscriptionFetchResponseData>(serializer);
-		else if (type != null && type.StartsWith("paymentrequest.", StringComparison.Ordinal))
-			result.PaymentRequest = obj.ToObject<PaymentRequestFinalizeResponseData>(serializer);
-		else if (type != null && type.StartsWith("dedicatedaccount.", StringComparison.Ordinal))
-			result.DedicatedAccount = obj.ToObject<DedicatedNubanFetchResponseData>(serializer);
-		else
-			result.Other = obj.ToObject<Dictionary<string, dynamic>>(serializer);
-		return result;
-	}
 }
