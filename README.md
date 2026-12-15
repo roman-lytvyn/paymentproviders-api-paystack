@@ -23,8 +23,10 @@ dotnet add package PaymentProviders.Api.Paystack
 
 ## Quick start
 
-Take your secret key from the Paystack Dashboard, then start a payment. Amounts are in the smallest unit of the
-currency, such as kobo or cents.
+1. Sign in to the [Paystack Dashboard](https://dashboard.paystack.com/) and switch to Test mode.
+2. Open Settings > API Keys & Webhooks and copy the secret key (`sk_test_...` or `sk_live_...`). See
+   [Authentication](https://paystack.com/docs/api/authentication/).
+3. Start a payment. Amounts are in the smallest unit of the currency, such as kobo or cents:
 
 ```csharp
 using PaymentProviders.Api.Paystack;
