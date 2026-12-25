@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -38,20 +39,25 @@ public class PreauthorizationCapture
     public string? Channel { get; set; }
 
     [JsonProperty("metadata")]
-    public dynamic? Metadata { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Metadata { get; set; }
 
     [JsonProperty("authorization")]
-    public dynamic? Authorization { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Authorization { get; set; }
 
     [JsonProperty("customer")]
-    public dynamic? Customer { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Customer { get; set; }
 
     [JsonProperty("ip_address")]
     public string? IpAddress { get; set; }
 
     [JsonProperty("log")]
-    public dynamic? Log { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Log { get; set; }
 
     [JsonProperty("plan")]
-    public dynamic? Plan { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Plan { get; set; }
 }

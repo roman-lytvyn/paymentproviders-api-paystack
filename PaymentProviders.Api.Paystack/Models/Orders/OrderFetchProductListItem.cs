@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -53,31 +54,37 @@ public class OrderFetchProductListItem
     public long? Quantity { get; set; }
 
     [JsonProperty("variant_id")]
-    public dynamic? VariantId { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? VariantId { get; set; }
 
     [JsonProperty("variant_price")]
-    public dynamic? VariantPrice { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? VariantPrice { get; set; }
 
     [JsonProperty("variant_code")]
-    public dynamic? VariantCode { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? VariantCode { get; set; }
 
     [JsonProperty("amount")]
     public long? Amount { get; set; }
 
     [JsonProperty("shipping_method")]
-    public dynamic? ShippingMethod { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ShippingMethod { get; set; }
 
     [JsonProperty("status")]
     public string? Status { get; set; }
 
     [JsonProperty("shipping_address")]
-    public dynamic? ShippingAddress { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ShippingAddress { get; set; }
 
     [JsonProperty("refunded")]
     public bool? Refunded { get; set; }
 
     [JsonProperty("shipping")]
-    public dynamic? Shipping { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Shipping { get; set; }
 
     [JsonProperty("paid_at")]
     public string? PaidAt { get; set; }
@@ -92,10 +99,12 @@ public class OrderFetchProductListItem
     public long? IsViewed { get; set; }
 
     [JsonProperty("delivery_note")]
-    public dynamic? DeliveryNote { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? DeliveryNote { get; set; }
 
     [JsonProperty("shipping_fee")]
-    public dynamic? ShippingFee { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ShippingFee { get; set; }
 
     [JsonProperty("amount_paid")]
     public long? AmountPaid { get; set; }

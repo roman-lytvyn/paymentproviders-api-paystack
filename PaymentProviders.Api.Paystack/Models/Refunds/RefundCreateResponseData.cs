@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -14,7 +15,8 @@ public class RefundCreateResponseData
     public long? DeductedAmount { get; set; }
 
     [JsonProperty("channel")]
-    public dynamic? Channel { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Channel { get; set; }
 
     [JsonProperty("merchant_note")]
     public string? MerchantNote { get; set; }

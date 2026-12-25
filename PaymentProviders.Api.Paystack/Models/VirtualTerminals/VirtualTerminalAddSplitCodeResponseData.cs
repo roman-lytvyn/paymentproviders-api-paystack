@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -33,7 +34,8 @@ public class VirtualTerminalAddSplitCodeResponseData
     public string? BearerType { get; set; }
 
     [JsonProperty("bearer_subaccount")]
-    public dynamic? BearerSubaccount { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? BearerSubaccount { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }

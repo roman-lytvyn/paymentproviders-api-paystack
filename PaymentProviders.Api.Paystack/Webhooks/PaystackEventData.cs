@@ -1,3 +1,5 @@
+using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 using PaymentProviders.Api.Paystack.Models;
 
 namespace PaymentProviders.Api.Paystack.Webhooks;
@@ -30,5 +32,6 @@ public class PaystackEventData
 	public DedicatedNubanFetchResponseData? DedicatedAccount { get; set; }
 
 	/// <summary>The data of every other event, as sent.</summary>
-	public Dictionary<string, dynamic>? Other { get; set; }
+	[JsonConverter(typeof(FreeFormMapConverter))]
+	public Dictionary<string, string>? Other { get; set; }
 }

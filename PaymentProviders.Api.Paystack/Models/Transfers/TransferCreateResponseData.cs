@@ -1,15 +1,16 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
 public class TransferCreateResponseData
 {
-    [JsonProperty("transfersessionid")]
-    public List<dynamic>? Transfersessionid { get; set; }
+    [JsonProperty("transfersessionid", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Transfersessionid { get; set; }
 
-    [JsonProperty("transfertrials")]
-    public List<dynamic>? Transfertrials { get; set; }
+    [JsonProperty("transfertrials", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Transfertrials { get; set; }
 
     [JsonProperty("domain")]
     public string? Domain { get; set; }
@@ -27,7 +28,8 @@ public class TransferCreateResponseData
     public string? Source { get; set; }
 
     [JsonProperty("source_details")]
-    public dynamic? SourceDetails { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SourceDetails { get; set; }
 
     [JsonProperty("reason")]
     public string? Reason { get; set; }
@@ -36,16 +38,19 @@ public class TransferCreateResponseData
     public string? Status { get; set; }
 
     [JsonProperty("failures")]
-    public dynamic? Failures { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Failures { get; set; }
 
     [JsonProperty("transfer_code")]
     public string? TransferCode { get; set; }
 
     [JsonProperty("titan_code")]
-    public dynamic? TitanCode { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? TitanCode { get; set; }
 
     [JsonProperty("transferred_at")]
-    public dynamic? TransferredAt { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? TransferredAt { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }

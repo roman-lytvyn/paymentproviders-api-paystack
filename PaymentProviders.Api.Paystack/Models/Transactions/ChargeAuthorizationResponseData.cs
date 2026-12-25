@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -35,7 +36,8 @@ public class ChargeAuthorizationResponseData
     public string? Channel { get; set; }
 
     [JsonProperty("ip_address")]
-    public dynamic? IpAddress { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? IpAddress { get; set; }
 
     [JsonProperty("log")]
     public ChargeAuthorizationResponseDataLog? Log { get; set; }
@@ -50,7 +52,8 @@ public class ChargeAuthorizationResponseData
     public ChargeAuthorizationResponseDataCustomer? Customer { get; set; }
 
     [JsonProperty("plan")]
-    public dynamic? Plan { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Plan { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }

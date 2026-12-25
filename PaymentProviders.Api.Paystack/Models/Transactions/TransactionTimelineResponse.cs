@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -12,5 +13,6 @@ public class TransactionTimelineResponse
     public string? Message { get; set; }
 
     [JsonProperty("data")]
-    public Dictionary<string, dynamic>? Data { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Data { get; set; }
 }

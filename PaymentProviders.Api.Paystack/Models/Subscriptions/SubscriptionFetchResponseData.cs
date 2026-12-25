@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -30,13 +31,15 @@ public class SubscriptionFetchResponseData
     public string? NextPaymentDate { get; set; }
 
     [JsonProperty("open_invoice")]
-    public dynamic? OpenInvoice { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? OpenInvoice { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }
 
     [JsonProperty("cancelledAt")]
-    public dynamic? CancelledAt { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? CancelledAt { get; set; }
 
     [JsonProperty("integration")]
     public long? Integration { get; set; }
@@ -50,24 +53,27 @@ public class SubscriptionFetchResponseData
     [JsonProperty("customer")]
     public SubscriptionFetchResponseDataCustomer? Customer { get; set; }
 
-    [JsonProperty("invoices")]
-    public List<dynamic>? Invoices { get; set; }
+    [JsonProperty("invoices", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Invoices { get; set; }
 
-    [JsonProperty("invoices_history")]
-    public List<dynamic>? InvoicesHistory { get; set; }
+    [JsonProperty("invoices_history", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? InvoicesHistory { get; set; }
 
     [JsonProperty("invoice_limit")]
     public long? InvoiceLimit { get; set; }
 
     [JsonProperty("split_code")]
-    public dynamic? SplitCode { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SplitCode { get; set; }
 
     [JsonProperty("most_recent_invoice")]
-    public dynamic? MostRecentInvoice { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? MostRecentInvoice { get; set; }
 
     [JsonProperty("payments_count")]
     public long? PaymentsCount { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, dynamic>? Metadata { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Metadata { get; set; }
 }

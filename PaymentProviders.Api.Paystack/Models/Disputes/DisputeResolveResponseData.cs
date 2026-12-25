@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -14,7 +15,8 @@ public class DisputeResolveResponseData
     public string? Bin { get; set; }
 
     [JsonProperty("transaction_reference")]
-    public dynamic? TransactionReference { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? TransactionReference { get; set; }
 
     [JsonProperty("merchant_transaction_reference")]
     public string? MerchantTransactionReference { get; set; }
@@ -35,7 +37,8 @@ public class DisputeResolveResponseData
     public string? Category { get; set; }
 
     [JsonProperty("note")]
-    public dynamic? Note { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Note { get; set; }
 
     [JsonProperty("attachments")]
     public string? Attachments { get; set; }
@@ -65,7 +68,8 @@ public class DisputeResolveResponseData
     public string? UpdatedAt { get; set; }
 
     [JsonProperty("dueAt")]
-    public dynamic? DueAt { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? DueAt { get; set; }
 
     [JsonProperty("message")]
     public DisputeResolveResponseDataMessage? Message { get; set; }

@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -17,7 +18,8 @@ public class BulkChargeListItem
     public string? Status { get; set; }
 
     [JsonProperty("easy_cron_id")]
-    public dynamic? EasyCronId { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? EasyCronId { get; set; }
 
     [JsonProperty("reference")]
     public string? Reference { get; set; }

@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -23,7 +24,8 @@ public class TransactionVerifyResponseDataCustomer
     public string? Phone { get; set; }
 
     [JsonProperty("metadata")]
-    public dynamic? Metadata { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Metadata { get; set; }
 
     [JsonProperty("risk_action")]
     public string? RiskAction { get; set; }

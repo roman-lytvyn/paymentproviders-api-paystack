@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -8,7 +9,8 @@ public class TransferFeesBreakdownArray
     public string? Amount { get; set; }
 
     [JsonProperty("formula")]
-    public dynamic? Formula { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Formula { get; set; }
 
     [JsonProperty("type")]
     public string? Type { get; set; }

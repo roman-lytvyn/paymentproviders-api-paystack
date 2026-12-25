@@ -1,18 +1,19 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
 public class CustomerFetchResponseData
 {
-    [JsonProperty("transactions")]
-    public List<dynamic>? Transactions { get; set; }
+    [JsonProperty("transactions", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Transactions { get; set; }
 
-    [JsonProperty("subscriptions")]
-    public List<dynamic>? Subscriptions { get; set; }
+    [JsonProperty("subscriptions", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Subscriptions { get; set; }
 
-    [JsonProperty("authorizations")]
-    public List<dynamic>? Authorizations { get; set; }
+    [JsonProperty("authorizations", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Authorizations { get; set; }
 
     [JsonProperty("first_name")]
     public string? FirstName { get; set; }
@@ -59,18 +60,20 @@ public class CustomerFetchResponseData
     [JsonProperty("total_transactions")]
     public long? TotalTransactions { get; set; }
 
-    [JsonProperty("total_transaction_value")]
-    public List<dynamic>? TotalTransactionValue { get; set; }
+    [JsonProperty("total_transaction_value", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? TotalTransactionValue { get; set; }
 
     [JsonProperty("dedicated_account")]
-    public dynamic? DedicatedAccount { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? DedicatedAccount { get; set; }
 
-    [JsonProperty("dedicated_accounts")]
-    public List<dynamic>? DedicatedAccounts { get; set; }
+    [JsonProperty("dedicated_accounts", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? DedicatedAccounts { get; set; }
 
     [JsonProperty("identified")]
     public bool? Identified { get; set; }
 
     [JsonProperty("identifications")]
-    public dynamic? Identifications { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Identifications { get; set; }
 }

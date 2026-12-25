@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -33,7 +34,8 @@ public class PaymentRequestFinalizeResponseData
     public string? Description { get; set; }
 
     [JsonProperty("pdf_url")]
-    public dynamic? PdfUrl { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? PdfUrl { get; set; }
 
     [JsonProperty("line_items")]
     public List<PaymentRequestLineItemsArray>? LineItems { get; set; }
@@ -51,13 +53,15 @@ public class PaymentRequestFinalizeResponseData
     public bool? Paid { get; set; }
 
     [JsonProperty("paid_at")]
-    public dynamic? PaidAt { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? PaidAt { get; set; }
 
     [JsonProperty("metadata")]
-    public dynamic? Metadata { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Metadata { get; set; }
 
-    [JsonProperty("notifications")]
-    public List<dynamic>? Notifications { get; set; }
+    [JsonProperty("notifications", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Notifications { get; set; }
 
     [JsonProperty("offline_reference")]
     public string? OfflineReference { get; set; }
@@ -72,7 +76,8 @@ public class PaymentRequestFinalizeResponseData
     public PaymentRequestFinalizeResponseDataDiscount? Discount { get; set; }
 
     [JsonProperty("split_code")]
-    public dynamic? SplitCode { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SplitCode { get; set; }
 
     [JsonProperty("pending_amount")]
     public long? PendingAmount { get; set; }

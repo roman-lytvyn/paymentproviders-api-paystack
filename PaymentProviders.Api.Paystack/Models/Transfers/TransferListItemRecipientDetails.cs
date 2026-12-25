@@ -1,11 +1,13 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
 public class TransferListItemRecipientDetails
 {
     [JsonProperty("authorization_code")]
-    public dynamic? AuthorizationCode { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? AuthorizationCode { get; set; }
 
     [JsonProperty("account_number")]
     public string? AccountNumber { get; set; }

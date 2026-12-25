@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -14,7 +15,8 @@ public class PageFetchResponseData
     public string? Name { get; set; }
 
     [JsonProperty("description")]
-    public dynamic? Description { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Description { get; set; }
 
     [JsonProperty("amount")]
     public long? Amount { get; set; }
@@ -26,16 +28,19 @@ public class PageFetchResponseData
     public string? Slug { get; set; }
 
     [JsonProperty("custom_fields")]
-    public dynamic? CustomFields { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? CustomFields { get; set; }
 
     [JsonProperty("type")]
     public string? Type { get; set; }
 
     [JsonProperty("redirect_url")]
-    public dynamic? RedirectUrl { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? RedirectUrl { get; set; }
 
     [JsonProperty("success_message")]
-    public dynamic? SuccessMessage { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SuccessMessage { get; set; }
 
     [JsonProperty("collect_phone")]
     public bool? CollectPhone { get; set; }
@@ -50,13 +55,16 @@ public class PageFetchResponseData
     public bool? Migrate { get; set; }
 
     [JsonProperty("notification_email")]
-    public dynamic? NotificationEmail { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? NotificationEmail { get; set; }
 
     [JsonProperty("metadata")]
-    public dynamic? Metadata { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Metadata { get; set; }
 
     [JsonProperty("split_code")]
-    public dynamic? SplitCode { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SplitCode { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -23,8 +24,8 @@ public class DisputeListTransactionResponseDataTransactionLog
     [JsonProperty("mobile")]
     public bool? Mobile { get; set; }
 
-    [JsonProperty("input")]
-    public List<dynamic>? Input { get; set; }
+    [JsonProperty("input", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Input { get; set; }
 
     [JsonProperty("history")]
     public List<DisputeListTransactionResponseDataTransactionLogHistoryItem>? History { get; set; }

@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -11,5 +12,6 @@ public class TransactionFetchResponseDataSource
     public string? Source { get; set; }
 
     [JsonProperty("identifier")]
-    public dynamic? Identifier { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Identifier { get; set; }
 }

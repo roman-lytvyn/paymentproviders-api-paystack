@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -29,8 +30,8 @@ public class MiscellaneousListCountriesListItemRelationshipsCurrencySupportedCur
     [JsonProperty("account_number_pattern")]
     public MiscellaneousListCountriesListItemRelationshipsCurrencySupportedCurrenciesUSDBankAccountNumberPattern? AccountNumberPattern { get; set; }
 
-    [JsonProperty("documents")]
-    public List<dynamic>? Documents { get; set; }
+    [JsonProperty("documents", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Documents { get; set; }
 
     [JsonProperty("notices")]
     public List<string>? Notices { get; set; }

@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -29,13 +30,15 @@ public class TransactionPartialDebitResponseData
     public string? GatewayResponse { get; set; }
 
     [JsonProperty("message")]
-    public dynamic? Message { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Message { get; set; }
 
     [JsonProperty("channel")]
     public string? Channel { get; set; }
 
     [JsonProperty("ip_address")]
-    public dynamic? IpAddress { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? IpAddress { get; set; }
 
     [JsonProperty("log")]
     public TransactionPartialDebitResponseDataLog? Log { get; set; }

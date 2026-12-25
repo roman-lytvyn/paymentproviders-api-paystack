@@ -1,15 +1,16 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
 public class ProductCreateResponseData
 {
-    [JsonProperty("variants_options")]
-    public List<dynamic>? VariantsOptions { get; set; }
+    [JsonProperty("variants_options", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? VariantsOptions { get; set; }
 
-    [JsonProperty("variants")]
-    public List<dynamic>? Variants { get; set; }
+    [JsonProperty("variants", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Variants { get; set; }
 
     [JsonProperty("name")]
     public string? Name { get; set; }
@@ -35,8 +36,8 @@ public class ProductCreateResponseData
     [JsonProperty("unlimited")]
     public bool? Unlimited { get; set; }
 
-    [JsonProperty("files")]
-    public List<dynamic>? Files { get; set; }
+    [JsonProperty("files", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Files { get; set; }
 
     [JsonProperty("shipping_fields")]
     public ProductCreateResponseDataShippingFields? ShippingFields { get; set; }
@@ -63,7 +64,8 @@ public class ProductCreateResponseData
     public bool? Active { get; set; }
 
     [JsonProperty("deleted_at")]
-    public dynamic? DeletedAt { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? DeletedAt { get; set; }
 
     [JsonProperty("in_stock")]
     public bool? InStock { get; set; }

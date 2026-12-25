@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -11,7 +12,8 @@ public class StorefrontContactsArray
     public long? Id { get; set; }
 
     [JsonProperty("type_name")]
-    public dynamic? TypeName { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? TypeName { get; set; }
 
     [JsonProperty("type")]
     public long? Type { get; set; }

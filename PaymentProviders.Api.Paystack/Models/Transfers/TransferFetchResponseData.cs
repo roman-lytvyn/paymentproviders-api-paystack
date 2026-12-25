@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -18,7 +19,8 @@ public class TransferFetchResponseData
     public string? Domain { get; set; }
 
     [JsonProperty("failures")]
-    public dynamic? Failures { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Failures { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }
@@ -36,13 +38,15 @@ public class TransferFetchResponseData
     public string? Source { get; set; }
 
     [JsonProperty("source_details")]
-    public dynamic? SourceDetails { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SourceDetails { get; set; }
 
     [JsonProperty("status")]
     public string? Status { get; set; }
 
     [JsonProperty("titan_code")]
-    public dynamic? TitanCode { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? TitanCode { get; set; }
 
     [JsonProperty("transfer_code")]
     public string? TransferCode { get; set; }
@@ -51,7 +55,8 @@ public class TransferFetchResponseData
     public long? Request { get; set; }
 
     [JsonProperty("transferred_at")]
-    public dynamic? TransferredAt { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? TransferredAt { get; set; }
 
     [JsonProperty("updatedAt")]
     public string? UpdatedAt { get; set; }

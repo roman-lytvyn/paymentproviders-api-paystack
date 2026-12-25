@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -26,12 +27,12 @@ public class PaymentRequestCreate
     public string? Description { get; set; }
 
     /// <summary>Array of line items</summary>
-    [JsonProperty("line_items")]
-    public List<Dictionary<string, dynamic>>? LineItems { get; set; }
+    [JsonProperty("line_items", ItemConverterType = typeof(FreeFormMapConverter))]
+    public List<Dictionary<string, string>>? LineItems { get; set; }
 
     /// <summary>Array of taxes</summary>
-    [JsonProperty("tax")]
-    public List<Dictionary<string, dynamic>>? Tax { get; set; }
+    [JsonProperty("tax", ItemConverterType = typeof(FreeFormMapConverter))]
+    public List<Dictionary<string, string>>? Tax { get; set; }
 
     /// <summary>Indicates whether Paystack sends an email notification to customer. Defaults to true</summary>
     [JsonProperty("send_notification")]

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -9,7 +10,8 @@ public class PageListItem
     public long? Integration { get; set; }
 
     [JsonProperty("plan")]
-    public dynamic? Plan { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Plan { get; set; }
 
     [JsonProperty("domain")]
     public string? Domain { get; set; }
@@ -29,8 +31,8 @@ public class PageListItem
     [JsonProperty("slug")]
     public string? Slug { get; set; }
 
-    [JsonProperty("custom_fields")]
-    public List<dynamic>? CustomFields { get; set; }
+    [JsonProperty("custom_fields", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? CustomFields { get; set; }
 
     [JsonProperty("type")]
     public string? Type { get; set; }
@@ -54,13 +56,16 @@ public class PageListItem
     public bool? Migrate { get; set; }
 
     [JsonProperty("notification_email")]
-    public dynamic? NotificationEmail { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? NotificationEmail { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, dynamic>? Metadata { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Metadata { get; set; }
 
     [JsonProperty("split_code")]
-    public dynamic? SplitCode { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SplitCode { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }

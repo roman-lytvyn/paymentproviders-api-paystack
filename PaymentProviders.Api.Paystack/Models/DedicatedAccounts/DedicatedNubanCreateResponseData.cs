@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -20,7 +21,8 @@ public class DedicatedNubanCreateResponseData
     public string? Currency { get; set; }
 
     [JsonProperty("metadata")]
-    public dynamic? Metadata { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Metadata { get; set; }
 
     [JsonProperty("active")]
     public bool? Active { get; set; }

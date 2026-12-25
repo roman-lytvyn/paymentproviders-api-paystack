@@ -1,18 +1,19 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
 public class CustomerCreateResponseData
 {
-    [JsonProperty("transactions")]
-    public List<dynamic>? Transactions { get; set; }
+    [JsonProperty("transactions", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Transactions { get; set; }
 
-    [JsonProperty("subscriptions")]
-    public List<dynamic>? Subscriptions { get; set; }
+    [JsonProperty("subscriptions", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Subscriptions { get; set; }
 
-    [JsonProperty("authorizations")]
-    public List<dynamic>? Authorizations { get; set; }
+    [JsonProperty("authorizations", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Authorizations { get; set; }
 
     [JsonProperty("email")]
     public string? Email { get; set; }
@@ -54,5 +55,6 @@ public class CustomerCreateResponseData
     public bool? Identified { get; set; }
 
     [JsonProperty("identifications")]
-    public dynamic? Identifications { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Identifications { get; set; }
 }

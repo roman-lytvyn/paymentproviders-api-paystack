@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -38,10 +39,12 @@ public class WebhookEventLog
     public string? WebhookUrlCode { get; set; }
 
     [JsonProperty("event_payload")]
-    public dynamic? EventPayload { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? EventPayload { get; set; }
 
     [JsonProperty("merchant_response_body")]
-    public dynamic? MerchantResponseBody { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? MerchantResponseBody { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }

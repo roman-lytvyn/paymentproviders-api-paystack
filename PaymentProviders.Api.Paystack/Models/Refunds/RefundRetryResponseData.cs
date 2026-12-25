@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -12,10 +13,12 @@ public class RefundRetryResponseData
     public decimal? Transaction { get; set; }
 
     [JsonProperty("dispute")]
-    public Dictionary<string, dynamic>? Dispute { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Dispute { get; set; }
 
     [JsonProperty("settlement")]
-    public Dictionary<string, dynamic>? Settlement { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Settlement { get; set; }
 
     [JsonProperty("id")]
     public decimal? Id { get; set; }
@@ -63,7 +66,8 @@ public class RefundRetryResponseData
     public string? Reason { get; set; }
 
     [JsonProperty("customer")]
-    public Dictionary<string, dynamic>? Customer { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Customer { get; set; }
 
     [JsonProperty("initiated_by")]
     public string? InitiatedBy { get; set; }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -36,7 +37,8 @@ public class SubscriptionListItem
     public string? NextPaymentDate { get; set; }
 
     [JsonProperty("open_invoice")]
-    public dynamic? OpenInvoice { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? OpenInvoice { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }
@@ -57,14 +59,17 @@ public class SubscriptionListItem
     public long? InvoiceLimit { get; set; }
 
     [JsonProperty("split_code")]
-    public dynamic? SplitCode { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SplitCode { get; set; }
 
     [JsonProperty("payments_count")]
     public long? PaymentsCount { get; set; }
 
     [JsonProperty("most_recent_invoice")]
-    public dynamic? MostRecentInvoice { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? MostRecentInvoice { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, dynamic>? Metadata { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Metadata { get; set; }
 }

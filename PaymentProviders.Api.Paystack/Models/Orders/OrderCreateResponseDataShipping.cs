@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -17,7 +18,8 @@ public class OrderCreateResponseDataShipping
     public long? Fees { get; set; }
 
     [JsonProperty("delivery_note")]
-    public dynamic? DeliveryNote { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? DeliveryNote { get; set; }
 
     [JsonProperty("street_line")]
     public string? StreetLine { get; set; }
@@ -35,7 +37,8 @@ public class OrderCreateResponseDataShipping
     public bool? IsShipped { get; set; }
 
     [JsonProperty("delivery_tracking_link")]
-    public dynamic? DeliveryTrackingLink { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? DeliveryTrackingLink { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }

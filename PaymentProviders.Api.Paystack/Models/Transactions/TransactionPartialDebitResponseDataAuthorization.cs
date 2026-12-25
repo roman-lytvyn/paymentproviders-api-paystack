@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -41,5 +42,6 @@ public class TransactionPartialDebitResponseDataAuthorization
     public string? Signature { get; set; }
 
     [JsonProperty("account_name")]
-    public dynamic? AccountName { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? AccountName { get; set; }
 }

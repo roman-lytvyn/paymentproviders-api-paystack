@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
 public class StorefrontCreateResponseData
 {
-    [JsonProperty("social_media")]
-    public List<dynamic>? SocialMedia { get; set; }
+    [JsonProperty("social_media", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? SocialMedia { get; set; }
 
     [JsonProperty("contacts")]
     public List<StorefrontContactsArray>? Contacts { get; set; }
@@ -21,16 +22,20 @@ public class StorefrontCreateResponseData
     public string? Currency { get; set; }
 
     [JsonProperty("welcome_message")]
-    public dynamic? WelcomeMessage { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? WelcomeMessage { get; set; }
 
     [JsonProperty("success_message")]
-    public dynamic? SuccessMessage { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SuccessMessage { get; set; }
 
     [JsonProperty("redirect_url")]
-    public dynamic? RedirectUrl { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? RedirectUrl { get; set; }
 
     [JsonProperty("description")]
-    public dynamic? Description { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Description { get; set; }
 
     [JsonProperty("delivery_note")]
     public string? DeliveryNote { get; set; }
@@ -51,10 +56,12 @@ public class StorefrontCreateResponseData
     public string? Domain { get; set; }
 
     [JsonProperty("digital_product_expiry")]
-    public dynamic? DigitalProductExpiry { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? DigitalProductExpiry { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, dynamic>? Metadata { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Metadata { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }
@@ -65,9 +72,9 @@ public class StorefrontCreateResponseData
     [JsonProperty("updatedAt")]
     public string? UpdatedAt { get; set; }
 
-    [JsonProperty("products")]
-    public List<dynamic>? Products { get; set; }
+    [JsonProperty("products", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Products { get; set; }
 
-    [JsonProperty("shipping_fees")]
-    public List<dynamic>? ShippingFees { get; set; }
+    [JsonProperty("shipping_fees", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? ShippingFees { get; set; }
 }

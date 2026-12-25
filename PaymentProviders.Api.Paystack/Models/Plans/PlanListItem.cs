@@ -1,15 +1,16 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
 public class PlanListItem
 {
-    [JsonProperty("subscriptions")]
-    public List<dynamic>? Subscriptions { get; set; }
+    [JsonProperty("subscriptions", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Subscriptions { get; set; }
 
-    [JsonProperty("pages")]
-    public List<dynamic>? Pages { get; set; }
+    [JsonProperty("pages", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Pages { get; set; }
 
     [JsonProperty("domain")]
     public string? Domain { get; set; }
@@ -21,7 +22,8 @@ public class PlanListItem
     public string? PlanCode { get; set; }
 
     [JsonProperty("description")]
-    public dynamic? Description { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Description { get; set; }
 
     [JsonProperty("amount")]
     public long? Amount { get; set; }
@@ -42,10 +44,12 @@ public class PlanListItem
     public bool? HostedPage { get; set; }
 
     [JsonProperty("hosted_page_url")]
-    public dynamic? HostedPageUrl { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? HostedPageUrl { get; set; }
 
     [JsonProperty("hosted_page_summary")]
-    public dynamic? HostedPageSummary { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? HostedPageSummary { get; set; }
 
     [JsonProperty("currency")]
     public string? Currency { get; set; }

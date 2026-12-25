@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -18,19 +19,22 @@ public class TransactionFetchResponseData
     public string? Reference { get; set; }
 
     [JsonProperty("receipt_number")]
-    public dynamic? ReceiptNumber { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ReceiptNumber { get; set; }
 
     [JsonProperty("amount")]
     public long? Amount { get; set; }
 
     [JsonProperty("message")]
-    public dynamic? Message { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Message { get; set; }
 
     [JsonProperty("gateway_response")]
     public string? GatewayResponse { get; set; }
 
     [JsonProperty("helpdesk_link")]
-    public dynamic? HelpdeskLink { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? HelpdeskLink { get; set; }
 
     [JsonProperty("paid_at")]
     public string? PaidAt { get; set; }
@@ -66,16 +70,20 @@ public class TransactionFetchResponseData
     public TransactionFetchResponseDataCustomer? Customer { get; set; }
 
     [JsonProperty("plan")]
-    public Dictionary<string, dynamic>? Plan { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Plan { get; set; }
 
     [JsonProperty("subaccount")]
-    public Dictionary<string, dynamic>? Subaccount { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Subaccount { get; set; }
 
     [JsonProperty("split")]
-    public Dictionary<string, dynamic>? Split { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Split { get; set; }
 
     [JsonProperty("order_id")]
-    public dynamic? OrderId { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? OrderId { get; set; }
 
     [JsonProperty("paidAt")]
     public string? PaidAtValue { get; set; }
@@ -87,14 +95,17 @@ public class TransactionFetchResponseData
     public long? RequestedAmount { get; set; }
 
     [JsonProperty("pos_transaction_data")]
-    public dynamic? PosTransactionData { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? PosTransactionData { get; set; }
 
     [JsonProperty("source")]
     public TransactionFetchResponseDataSource? Source { get; set; }
 
     [JsonProperty("fees_breakdown")]
-    public dynamic? FeesBreakdown { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? FeesBreakdown { get; set; }
 
     [JsonProperty("connect")]
-    public dynamic? Connect { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Connect { get; set; }
 }

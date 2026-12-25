@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -29,7 +30,8 @@ public class DedicatedNubanFetchResponseData
     public string? Currency { get; set; }
 
     [JsonProperty("split_config")]
-    public dynamic? SplitConfig { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SplitConfig { get; set; }
 
     [JsonProperty("active")]
     public bool? Active { get; set; }

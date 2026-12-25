@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 using Newtonsoft.Json.Linq;
 using PaymentProviders.Api.Paystack.Models;
 
@@ -39,7 +40,7 @@ internal sealed class PaystackEventConverter : JsonConverter<PaystackEvent>
 		else if (type != null && type.StartsWith("dedicatedaccount.", StringComparison.Ordinal))
 			data.DedicatedAccount = obj.ToObject<DedicatedNubanFetchResponseData>(serializer);
 		else
-			data.Other = obj.ToObject<Dictionary<string, dynamic>>(serializer);
+			data.Other = FreeFormMapConverter.From(obj);
 		return result;
 	}
 

@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -32,7 +33,8 @@ public class PageProductsArray
     public string? Type { get; set; }
 
     [JsonProperty("features")]
-    public dynamic? Features { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Features { get; set; }
 
     [JsonProperty("is_shippable")]
     public long? IsShippable { get; set; }

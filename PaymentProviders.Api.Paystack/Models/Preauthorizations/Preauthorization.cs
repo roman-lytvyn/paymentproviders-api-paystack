@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -41,16 +42,20 @@ public class Preauthorization
     public long? TransactionId { get; set; }
 
     [JsonProperty("gateway_response")]
-    public dynamic? GatewayResponse { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? GatewayResponse { get; set; }
 
     [JsonProperty("metadata")]
-    public dynamic? Metadata { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Metadata { get; set; }
 
     [JsonProperty("authorization")]
-    public dynamic? Authorization { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Authorization { get; set; }
 
     [JsonProperty("customer")]
-    public dynamic? Customer { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Customer { get; set; }
 
     [JsonProperty("merchant_id")]
     public long? MerchantId { get; set; }
@@ -65,5 +70,6 @@ public class Preauthorization
     public string? SplitCode { get; set; }
 
     [JsonProperty("split")]
-    public dynamic? Split { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Split { get; set; }
 }

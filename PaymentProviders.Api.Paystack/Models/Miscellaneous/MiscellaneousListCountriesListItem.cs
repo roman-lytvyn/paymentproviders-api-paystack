@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -21,7 +22,8 @@ public class MiscellaneousListCountriesListItem
     public string? DefaultCurrencyCode { get; set; }
 
     [JsonProperty("integration_defaults")]
-    public Dictionary<string, dynamic>? IntegrationDefaults { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? IntegrationDefaults { get; set; }
 
     [JsonProperty("calling_code")]
     public string? CallingCode { get; set; }

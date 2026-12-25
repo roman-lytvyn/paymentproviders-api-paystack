@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -45,7 +46,8 @@ public class PageCreate
 
     /// <summary>JSON object of custom data</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, dynamic>? Metadata { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Metadata { get; set; }
 
     /// <summary>If you would like Paystack to redirect to a URL upon successful payment, specify the URL here.</summary>
     [JsonProperty("redirect_url")]
@@ -64,6 +66,6 @@ public class PageCreate
     public bool? CollectPhone { get; set; }
 
     /// <summary>If you would like to accept custom fields, specify them here.</summary>
-    [JsonProperty("custom_fields")]
-    public List<Dictionary<string, dynamic>>? CustomFields { get; set; }
+    [JsonProperty("custom_fields", ItemConverterType = typeof(FreeFormMapConverter))]
+    public List<Dictionary<string, string>>? CustomFields { get; set; }
 }

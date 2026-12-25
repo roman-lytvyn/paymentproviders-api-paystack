@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -8,7 +9,8 @@ public class TransactionVerifyResponseDataAuthorization
     public string? AuthorizationCode { get; set; }
 
     [JsonProperty("bin")]
-    public dynamic? Bin { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Bin { get; set; }
 
     [JsonProperty("last4")]
     public string? Last4 { get; set; }
@@ -41,11 +43,14 @@ public class TransactionVerifyResponseDataAuthorization
     public string? Signature { get; set; }
 
     [JsonProperty("account_name")]
-    public dynamic? AccountName { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? AccountName { get; set; }
 
     [JsonProperty("receiver_bank_account_number")]
-    public dynamic? ReceiverBankAccountNumber { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ReceiverBankAccountNumber { get; set; }
 
     [JsonProperty("receiver_bank")]
-    public dynamic? ReceiverBank { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ReceiverBank { get; set; }
 }

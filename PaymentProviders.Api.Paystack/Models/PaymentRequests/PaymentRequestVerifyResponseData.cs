@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -30,16 +31,17 @@ public class PaymentRequestVerifyResponseData
     public long? InvoiceNumber { get; set; }
 
     [JsonProperty("description")]
-    public dynamic? Description { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Description { get; set; }
 
     [JsonProperty("pdf_url")]
     public string? PdfUrl { get; set; }
 
-    [JsonProperty("line_items")]
-    public List<dynamic>? LineItems { get; set; }
+    [JsonProperty("line_items", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? LineItems { get; set; }
 
-    [JsonProperty("tax")]
-    public List<dynamic>? Tax { get; set; }
+    [JsonProperty("tax", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Tax { get; set; }
 
     [JsonProperty("request_code")]
     public string? RequestCode { get; set; }
@@ -51,10 +53,12 @@ public class PaymentRequestVerifyResponseData
     public bool? Paid { get; set; }
 
     [JsonProperty("paid_at")]
-    public dynamic? PaidAt { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? PaidAt { get; set; }
 
     [JsonProperty("metadata")]
-    public dynamic? Metadata { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Metadata { get; set; }
 
     [JsonProperty("notifications")]
     public List<PaymentRequestNotificationsArray>? Notifications { get; set; }
@@ -69,10 +73,12 @@ public class PaymentRequestVerifyResponseData
     public string? CreatedAt { get; set; }
 
     [JsonProperty("discount")]
-    public dynamic? Discount { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Discount { get; set; }
 
     [JsonProperty("split_code")]
-    public dynamic? SplitCode { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SplitCode { get; set; }
 
     [JsonProperty("pending_amount")]
     public long? PendingAmount { get; set; }

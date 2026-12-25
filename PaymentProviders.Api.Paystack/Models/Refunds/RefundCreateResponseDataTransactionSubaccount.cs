@@ -1,9 +1,11 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
 public class RefundCreateResponseDataTransactionSubaccount
 {
     [JsonProperty("currency")]
-    public dynamic? Currency { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Currency { get; set; }
 }

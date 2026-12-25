@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -18,7 +19,8 @@ public class CustomerUpdateResponseData
     public string? Phone { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, dynamic>? Metadata { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Metadata { get; set; }
 
     [JsonProperty("domain")]
     public string? Domain { get; set; }
@@ -45,5 +47,6 @@ public class CustomerUpdateResponseData
     public bool? Identified { get; set; }
 
     [JsonProperty("identifications")]
-    public dynamic? Identifications { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Identifications { get; set; }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -50,26 +51,31 @@ public class ProductListsListItem
     [JsonProperty("metadata")]
     public ProductListsListItemMetadata? Metadata { get; set; }
 
-    [JsonProperty("files")]
-    public List<dynamic>? Files { get; set; }
+    [JsonProperty("files", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Files { get; set; }
 
     [JsonProperty("success_message")]
-    public dynamic? SuccessMessage { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SuccessMessage { get; set; }
 
     [JsonProperty("redirect_url")]
-    public dynamic? RedirectUrl { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? RedirectUrl { get; set; }
 
     [JsonProperty("split_code")]
-    public dynamic? SplitCode { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SplitCode { get; set; }
 
     [JsonProperty("notification_emails")]
-    public dynamic? NotificationEmails { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? NotificationEmails { get; set; }
 
     [JsonProperty("minimum_orderable")]
     public long? MinimumOrderable { get; set; }
 
     [JsonProperty("maximum_orderable")]
-    public dynamic? MaximumOrderable { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? MaximumOrderable { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }
@@ -77,11 +83,11 @@ public class ProductListsListItem
     [JsonProperty("updatedAt")]
     public string? UpdatedAt { get; set; }
 
-    [JsonProperty("digital_assets")]
-    public List<dynamic>? DigitalAssets { get; set; }
+    [JsonProperty("digital_assets", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? DigitalAssets { get; set; }
 
-    [JsonProperty("variant_options")]
-    public List<dynamic>? VariantOptions { get; set; }
+    [JsonProperty("variant_options", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? VariantOptions { get; set; }
 
     [JsonProperty("is_shippable")]
     public bool? IsShippable { get; set; }

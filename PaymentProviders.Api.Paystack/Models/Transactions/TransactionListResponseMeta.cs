@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -14,7 +15,7 @@ public class TransactionListResponseMeta
     public long? Skipped { get; set; }
 
     [JsonProperty("perPage")]
-    public dynamic? PerPage { get; set; }
+    public long? PerPage { get; set; }
 
     [JsonProperty("page")]
     public long? Page { get; set; }

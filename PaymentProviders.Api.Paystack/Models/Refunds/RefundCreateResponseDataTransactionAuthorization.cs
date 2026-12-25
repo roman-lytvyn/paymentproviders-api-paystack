@@ -1,15 +1,19 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
 public class RefundCreateResponseDataTransactionAuthorization
 {
     [JsonProperty("exp_month")]
-    public dynamic? ExpMonth { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ExpMonth { get; set; }
 
     [JsonProperty("exp_year")]
-    public dynamic? ExpYear { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ExpYear { get; set; }
 
     [JsonProperty("account_name")]
-    public dynamic? AccountName { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? AccountName { get; set; }
 }

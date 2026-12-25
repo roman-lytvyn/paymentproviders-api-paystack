@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -11,7 +12,8 @@ public class TransactionListItemSource
     public string? Type { get; set; }
 
     [JsonProperty("identifier")]
-    public dynamic? Identifier { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Identifier { get; set; }
 
     [JsonProperty("entry_point")]
     public string? EntryPoint { get; set; }

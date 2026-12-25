@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -29,11 +30,12 @@ public class ProductUpdateResponseData
     [JsonProperty("type")]
     public string? Type { get; set; }
 
-    [JsonProperty("files")]
-    public List<dynamic>? Files { get; set; }
+    [JsonProperty("files", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Files { get; set; }
 
     [JsonProperty("file_path")]
-    public dynamic? FilePath { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? FilePath { get; set; }
 
     [JsonProperty("is_shippable")]
     public bool? IsShippable { get; set; }
@@ -51,7 +53,8 @@ public class ProductUpdateResponseData
     public bool? Active { get; set; }
 
     [JsonProperty("features")]
-    public dynamic? Features { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Features { get; set; }
 
     [JsonProperty("in_stock")]
     public bool? InStock { get; set; }
@@ -63,31 +66,38 @@ public class ProductUpdateResponseData
     public string? Slug { get; set; }
 
     [JsonProperty("success_message")]
-    public dynamic? SuccessMessage { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SuccessMessage { get; set; }
 
     [JsonProperty("redirect_url")]
-    public dynamic? RedirectUrl { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? RedirectUrl { get; set; }
 
     [JsonProperty("split_code")]
-    public dynamic? SplitCode { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? SplitCode { get; set; }
 
     [JsonProperty("notification_emails")]
-    public dynamic? NotificationEmails { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? NotificationEmails { get; set; }
 
     [JsonProperty("minimum_orderable")]
     public long? MinimumOrderable { get; set; }
 
     [JsonProperty("maximum_orderable")]
-    public dynamic? MaximumOrderable { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? MaximumOrderable { get; set; }
 
     [JsonProperty("low_stock_alert")]
     public bool? LowStockAlert { get; set; }
 
     [JsonProperty("stock_threshold")]
-    public dynamic? StockThreshold { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? StockThreshold { get; set; }
 
     [JsonProperty("expires_in")]
-    public dynamic? ExpiresIn { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ExpiresIn { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }

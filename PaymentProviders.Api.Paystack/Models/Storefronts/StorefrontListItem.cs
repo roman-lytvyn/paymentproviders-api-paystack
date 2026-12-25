@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -21,20 +22,21 @@ public class StorefrontListItem
     public string? Status { get; set; }
 
     [JsonProperty("revenue")]
-    public dynamic? Revenue { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Revenue { get; set; }
 
     [JsonProperty("currency")]
     public string? Currency { get; set; }
 
-    [JsonProperty("products")]
-    public List<dynamic>? Products { get; set; }
+    [JsonProperty("products", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Products { get; set; }
 
-    [JsonProperty("contacts")]
-    public List<dynamic>? Contacts { get; set; }
+    [JsonProperty("contacts", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Contacts { get; set; }
 
-    [JsonProperty("social_media")]
-    public List<dynamic>? SocialMedia { get; set; }
+    [JsonProperty("social_media", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? SocialMedia { get; set; }
 
-    [JsonProperty("shipping_fees")]
-    public List<dynamic>? ShippingFees { get; set; }
+    [JsonProperty("shipping_fees", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? ShippingFees { get; set; }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -33,26 +34,32 @@ public class RefundCreateResponseDataTransaction
     public RefundCreateResponseDataTransactionCustomer? Customer { get; set; }
 
     [JsonProperty("plan")]
-    public Dictionary<string, dynamic>? Plan { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Plan { get; set; }
 
     [JsonProperty("subaccount")]
     public RefundCreateResponseDataTransactionSubaccount? Subaccount { get; set; }
 
     [JsonProperty("split")]
-    public Dictionary<string, dynamic>? Split { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Split { get; set; }
 
     [JsonProperty("order_id")]
-    public dynamic? OrderId { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? OrderId { get; set; }
 
     [JsonProperty("paidAt")]
     public string? PaidAtValue { get; set; }
 
     [JsonProperty("pos_transaction_data")]
-    public dynamic? PosTransactionData { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? PosTransactionData { get; set; }
 
     [JsonProperty("source")]
-    public dynamic? Source { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Source { get; set; }
 
     [JsonProperty("fees_breakdown")]
-    public dynamic? FeesBreakdown { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? FeesBreakdown { get; set; }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -20,8 +21,8 @@ public class VirtualTerminalListItem
     [JsonProperty("domain")]
     public string? Domain { get; set; }
 
-    [JsonProperty("paymentMethods")]
-    public List<dynamic>? PaymentMethods { get; set; }
+    [JsonProperty("paymentMethods", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? PaymentMethods { get; set; }
 
     [JsonProperty("active")]
     public bool? Active { get; set; }

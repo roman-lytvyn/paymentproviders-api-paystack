@@ -1,18 +1,20 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
 public class OrderCreateResponseData
 {
-    [JsonProperty("discounts")]
-    public List<dynamic>? Discounts { get; set; }
+    [JsonProperty("discounts", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Discounts { get; set; }
 
     [JsonProperty("currency")]
     public string? Currency { get; set; }
 
     [JsonProperty("shipping_address")]
-    public dynamic? ShippingAddress { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ShippingAddress { get; set; }
 
     [JsonProperty("integration")]
     public long? Integration { get; set; }
@@ -42,7 +44,8 @@ public class OrderCreateResponseData
     public OrderCreateResponseDataShippingMethod? ShippingMethod { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, dynamic>? Metadata { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Metadata { get; set; }
 
     [JsonProperty("order_code")]
     public string? OrderCode { get; set; }
@@ -57,7 +60,8 @@ public class OrderCreateResponseData
     public bool? IsViewed { get; set; }
 
     [JsonProperty("expiration_date")]
-    public dynamic? ExpirationDate { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ExpirationDate { get; set; }
 
     [JsonProperty("id")]
     public long? Id { get; set; }
@@ -68,8 +72,8 @@ public class OrderCreateResponseData
     [JsonProperty("updatedAt")]
     public string? UpdatedAt { get; set; }
 
-    [JsonProperty("items")]
-    public List<dynamic>? Items { get; set; }
+    [JsonProperty("items", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Items { get; set; }
 
     [JsonProperty("pay_for_me_code")]
     public string? PayForMeCode { get; set; }

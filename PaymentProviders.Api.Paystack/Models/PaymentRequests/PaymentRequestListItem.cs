@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -51,13 +52,15 @@ public class PaymentRequestListItem
     public bool? Paid { get; set; }
 
     [JsonProperty("paid_at")]
-    public dynamic? PaidAt { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? PaidAt { get; set; }
 
     [JsonProperty("metadata")]
-    public dynamic? Metadata { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Metadata { get; set; }
 
-    [JsonProperty("notifications")]
-    public List<dynamic>? Notifications { get; set; }
+    [JsonProperty("notifications", ItemConverterType = typeof(FlexibleStringConverter))]
+    public List<string>? Notifications { get; set; }
 
     [JsonProperty("offline_reference")]
     public string? OfflineReference { get; set; }
@@ -69,7 +72,8 @@ public class PaymentRequestListItem
     public string? CreatedAt { get; set; }
 
     [JsonProperty("discount")]
-    public dynamic? Discount { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Discount { get; set; }
 
     [JsonProperty("split_code")]
     public string? SplitCode { get; set; }

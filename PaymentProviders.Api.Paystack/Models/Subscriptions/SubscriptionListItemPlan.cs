@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -17,7 +18,8 @@ public class SubscriptionListItemPlan
     public string? PlanCode { get; set; }
 
     [JsonProperty("description")]
-    public dynamic? Description { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Description { get; set; }
 
     [JsonProperty("amount")]
     public long? Amount { get; set; }

@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -26,19 +27,23 @@ public class OrderValidateResponseData
     public bool? Refunded { get; set; }
 
     [JsonProperty("paid_at")]
-    public dynamic? PaidAt { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? PaidAt { get; set; }
 
     [JsonProperty("shipping_address")]
-    public dynamic? ShippingAddress { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ShippingAddress { get; set; }
 
     [JsonProperty("metadata")]
-    public dynamic? Metadata { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Metadata { get; set; }
 
     [JsonProperty("shipping_fees")]
     public long? ShippingFees { get; set; }
 
     [JsonProperty("shipping_method")]
-    public dynamic? ShippingMethod { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ShippingMethod { get; set; }
 
     [JsonProperty("is_viewed")]
     public bool? IsViewed { get; set; }
@@ -56,16 +61,18 @@ public class OrderValidateResponseData
     public OrderValidateResponseDataIntegration? Integration { get; set; }
 
     [JsonProperty("transaction")]
-    public dynamic? Transaction { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Transaction { get; set; }
 
     [JsonProperty("page")]
-    public dynamic? Page { get; set; }
+    public long? Page { get; set; }
 
     [JsonProperty("customer")]
     public OrderValidateResponseDataCustomer? Customer { get; set; }
 
     [JsonProperty("shipping")]
-    public dynamic? Shipping { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Shipping { get; set; }
 
     [JsonProperty("createdAt")]
     public string? CreatedAt { get; set; }
@@ -74,5 +81,6 @@ public class OrderValidateResponseData
     public string? UpdatedAt { get; set; }
 
     [JsonProperty("payer")]
-    public dynamic? Payer { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Payer { get; set; }
 }

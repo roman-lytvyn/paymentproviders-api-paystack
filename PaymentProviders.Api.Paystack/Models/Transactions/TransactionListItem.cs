@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -21,7 +22,8 @@ public class TransactionListItem
     public long? Amount { get; set; }
 
     [JsonProperty("message")]
-    public dynamic? Message { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Message { get; set; }
 
     [JsonProperty("gateway_response")]
     public string? GatewayResponse { get; set; }
@@ -42,7 +44,8 @@ public class TransactionListItem
     public string? IpAddress { get; set; }
 
     [JsonProperty("metadata")]
-    public Dictionary<string, dynamic>? Metadata { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Metadata { get; set; }
 
     [JsonProperty("log")]
     public TransactionListItemLog? Log { get; set; }
@@ -60,16 +63,20 @@ public class TransactionListItem
     public TransactionListItemAuthorization? Authorization { get; set; }
 
     [JsonProperty("plan")]
-    public Dictionary<string, dynamic>? Plan { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Plan { get; set; }
 
     [JsonProperty("split")]
-    public Dictionary<string, dynamic>? Split { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Split { get; set; }
 
     [JsonProperty("subaccount")]
-    public Dictionary<string, dynamic>? Subaccount { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Subaccount { get; set; }
 
     [JsonProperty("order_id")]
-    public dynamic? OrderId { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? OrderId { get; set; }
 
     [JsonProperty("paidAt")]
     public string? PaidAtValue { get; set; }
@@ -84,8 +91,10 @@ public class TransactionListItem
     public TransactionListItemSource? Source { get; set; }
 
     [JsonProperty("connect")]
-    public Dictionary<string, dynamic>? Connect { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Connect { get; set; }
 
     [JsonProperty("pos_transaction_data")]
-    public dynamic? PosTransactionData { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? PosTransactionData { get; set; }
 }

@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -23,5 +24,6 @@ public class DedicatedNubanCreateResponseDataAssignment
     public string? AssignedAt { get; set; }
 
     [JsonProperty("expired_at")]
-    public dynamic? ExpiredAt { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ExpiredAt { get; set; }
 }

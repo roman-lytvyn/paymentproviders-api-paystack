@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -9,7 +10,8 @@ public class OrderListResponseMeta
     public long? Total { get; set; }
 
     [JsonProperty("revenue")]
-    public Dictionary<string, dynamic>? Revenue { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Revenue { get; set; }
 
     [JsonProperty("skipped")]
     public long? Skipped { get; set; }

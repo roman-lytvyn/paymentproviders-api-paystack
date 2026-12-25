@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -44,26 +45,32 @@ public class OrderItemsArray
     public long? ProductId { get; set; }
 
     [JsonProperty("product_success_message")]
-    public dynamic? ProductSuccessMessage { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ProductSuccessMessage { get; set; }
 
     [JsonProperty("product_redirect_url")]
-    public dynamic? ProductRedirectUrl { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ProductRedirectUrl { get; set; }
 
     [JsonProperty("IFNULL(p1.expires_in, p2.expires_in)")]
-    public dynamic? IFNULLP1ExpiresInP2ExpiresIn { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? IFNULLP1ExpiresInP2ExpiresIn { get; set; }
 
     [JsonProperty("product_quantity_sold")]
     public long? ProductQuantitySold { get; set; }
 
     [JsonProperty("product_notification_emails")]
-    public dynamic? ProductNotificationEmails { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ProductNotificationEmails { get; set; }
 
     [JsonProperty("IFNULL(p1.metadata, p2.metadata)")]
     public string? IFNULLP1MetadataP2Metadata { get; set; }
 
     [JsonProperty("storefront_redirect_url")]
-    public dynamic? StorefrontRedirectUrl { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? StorefrontRedirectUrl { get; set; }
 
     [JsonProperty("storefront_success_message")]
-    public dynamic? StorefrontSuccessMessage { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? StorefrontSuccessMessage { get; set; }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -18,7 +19,8 @@ public class DisputeListItem
     public string? Status { get; set; }
 
     [JsonProperty("resolution")]
-    public dynamic? Resolution { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Resolution { get; set; }
 
     [JsonProperty("domain")]
     public string? Domain { get; set; }
@@ -27,7 +29,8 @@ public class DisputeListItem
     public DisputeListItemTransaction? Transaction { get; set; }
 
     [JsonProperty("transaction_reference")]
-    public dynamic? TransactionReference { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? TransactionReference { get; set; }
 
     [JsonProperty("category")]
     public string? Category { get; set; }
@@ -42,19 +45,24 @@ public class DisputeListItem
     public string? Last4 { get; set; }
 
     [JsonProperty("dueAt")]
-    public dynamic? DueAt { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? DueAt { get; set; }
 
     [JsonProperty("resolvedAt")]
-    public dynamic? ResolvedAt { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? ResolvedAt { get; set; }
 
     [JsonProperty("evidence")]
-    public dynamic? Evidence { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Evidence { get; set; }
 
     [JsonProperty("attachments")]
-    public dynamic? Attachments { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Attachments { get; set; }
 
     [JsonProperty("note")]
-    public dynamic? Note { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Note { get; set; }
 
     [JsonProperty("history")]
     public List<DisputeHistoryArray>? History { get; set; }

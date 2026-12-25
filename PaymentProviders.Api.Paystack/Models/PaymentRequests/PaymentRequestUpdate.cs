@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -26,12 +27,12 @@ public class PaymentRequestUpdate
     public string? Description { get; set; }
 
     /// <summary>Array of line items</summary>
-    [JsonProperty("line_items")]
-    public List<Dictionary<string, dynamic>>? LineItems { get; set; }
+    [JsonProperty("line_items", ItemConverterType = typeof(FreeFormMapConverter))]
+    public List<Dictionary<string, string>>? LineItems { get; set; }
 
     /// <summary>Array of taxes</summary>
-    [JsonProperty("tax")]
-    public List<Dictionary<string, dynamic>>? Tax { get; set; }
+    [JsonProperty("tax", ItemConverterType = typeof(FreeFormMapConverter))]
+    public List<Dictionary<string, string>>? Tax { get; set; }
 
     /// <summary>Indicates whether Paystack sends an email notification to customer. Defaults to true</summary>
     [JsonProperty("send_notification")]
@@ -42,8 +43,8 @@ public class PaymentRequestUpdate
     public bool? Draft { get; set; }
 
     /// <summary>Set to true to create a draft invoice (adds an auto incrementing invoice number if none is provided) even if there are no line_items or tax passed</summary>
-    [JsonProperty("has_invoice")]
-    public List<Dictionary<string, dynamic>>? HasInvoice { get; set; }
+    [JsonProperty("has_invoice", ItemConverterType = typeof(FreeFormMapConverter))]
+    public List<Dictionary<string, string>>? HasInvoice { get; set; }
 
     /// <summary>Numeric value of invoice. Invoice will start from 1 and auto increment from there. This field is to help override whatever value Paystack decides. Auto increment for subsequent invoices continue from this point.</summary>
     [JsonProperty("invoice_number")]

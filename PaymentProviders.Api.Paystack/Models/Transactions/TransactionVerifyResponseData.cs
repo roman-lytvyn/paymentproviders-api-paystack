@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
@@ -45,7 +46,8 @@ public class TransactionVerifyResponseData
     public string? IpAddress { get; set; }
 
     [JsonProperty("metadata")]
-    public dynamic? Metadata { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Metadata { get; set; }
 
     [JsonProperty("log")]
     public TransactionVerifyResponseDataLog? Log { get; set; }
@@ -54,7 +56,8 @@ public class TransactionVerifyResponseData
     public long? Fees { get; set; }
 
     [JsonProperty("fees_split")]
-    public dynamic? FeesSplit { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? FeesSplit { get; set; }
 
     [JsonProperty("authorization")]
     public TransactionVerifyResponseDataAuthorization? Authorization { get; set; }
@@ -66,10 +69,12 @@ public class TransactionVerifyResponseData
     public string? Plan { get; set; }
 
     [JsonProperty("split")]
-    public Dictionary<string, dynamic>? Split { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Split { get; set; }
 
     [JsonProperty("order_id")]
-    public dynamic? OrderId { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? OrderId { get; set; }
 
     [JsonProperty("paidAt")]
     public string? PaidAtValue { get; set; }
@@ -81,16 +86,20 @@ public class TransactionVerifyResponseData
     public long? RequestedAmount { get; set; }
 
     [JsonProperty("pos_transaction_data")]
-    public dynamic? PosTransactionData { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? PosTransactionData { get; set; }
 
     [JsonProperty("source")]
-    public dynamic? Source { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Source { get; set; }
 
     [JsonProperty("fees_breakdown")]
-    public dynamic? FeesBreakdown { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? FeesBreakdown { get; set; }
 
     [JsonProperty("connect")]
-    public dynamic? Connect { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Connect { get; set; }
 
     [JsonProperty("transaction_date")]
     public string? TransactionDate { get; set; }
@@ -99,5 +108,6 @@ public class TransactionVerifyResponseData
     public TransactionVerifyResponseDataPlanObject? PlanObject { get; set; }
 
     [JsonProperty("subaccount")]
-    public Dictionary<string, dynamic>? Subaccount { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Subaccount { get; set; }
 }

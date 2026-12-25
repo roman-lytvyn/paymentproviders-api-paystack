@@ -1,12 +1,15 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Paystack.Transport;
 
 namespace PaymentProviders.Api.Paystack.Models;
 
 public class TransferFetchResponseDataSession
 {
     [JsonProperty("provider")]
-    public dynamic? Provider { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Provider { get; set; }
 
     [JsonProperty("id")]
-    public dynamic? Id { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Id { get; set; }
 }
